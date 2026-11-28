@@ -106,6 +106,29 @@ section>svg[role="img"]{margin:18px auto 24px;width:min(100%,380px)}.grid articl
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:active{transform:none}}
 @media print{html,body{background:white}section,article,details,.question,main>section{box-shadow:none!important}.hero:not(.intro){background:white!important;color:#19392f}.hero:not(.intro) p{color:#19392f}main>h1{font-size:28px}}
 
+
+/* Illustrated first-use guide. All diagrams are local, responsive HTML. */
+.login-illustrated{margin:18px 0 24px;padding:0;border:0;background:transparent;box-shadow:none}
+.login-illustrated h3{font-size:21px;margin:0 0 6px}.login-illustrated .li-caption{font-size:13px;color:var(--muted);margin:0 0 14px}
+.li-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.li-card{border:1px solid var(--line);background:#f5f8f3;border-radius:14px;padding:15px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.li-heading{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:750;line-height:1.35}.li-num{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--pine);color:white;font-size:12px;letter-spacing:.03em}
+.li-card>p{font-size:14px;margin:0;color:#41594c;line-height:1.6}
+.li-mock{margin-top:4px;border:1px solid #c8d6c9;border-radius:12px;background:white;padding:11px;overflow:hidden;flex:1;min-width:0}
+.li-mock-top{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:10px;font-weight:700;color:#52645b;border-bottom:1px solid #e3eae1;padding:0 0 8px;margin-bottom:10px}.li-mock-top span:last-child{font-weight:500;color:#67766c}
+.li-line{display:block;font-size:11px;font-weight:650;margin:6px 0;color:#324d3e}
+.li-fakefield{display:block;border:1px solid #cbd8ca;background:#f8faf7;border-radius:7px;padding:8px;font:11px/1.5 ui-monospace,SFMono-Regular,monospace;overflow-wrap:anywhere;color:#345445}
+.li-fakebutton{display:block;text-align:center;background:var(--pine);color:white;font-weight:700;font-size:12px;border-radius:7px;padding:8px 6px;margin-top:7px}
+.li-highlight{outline:2px solid #be8745;outline-offset:2px}
+.li-pointer{display:block;font-size:11px;color:#805727;font-weight:750;margin:7px 0 0;text-align:right}
+.li-browser{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0}.li-browser span{background:#e6efe4;border-radius:8px;padding:6px 8px;color:#244b38;font-size:12px;font-weight:650}
+.li-menu{display:grid;gap:5px;background:#f2f5f0;border-radius:8px;padding:7px;font-size:12px}.li-menu div{padding:6px 8px;background:white;border-radius:5px}.li-menu div:last-child{border:1px solid #bb874c;font-weight:650}
+.li-chat{display:flex;flex-direction:column;gap:8px;font-size:12px;line-height:1.5}.li-bubble{border-radius:9px;padding:8px;max-width:95%;overflow-wrap:anywhere}.li-bubble.out{background:#dbeed7;align-self:flex-end}.li-bubble.in{background:#eef1f5;align-self:flex-start}.li-bubble small{display:block;font-size:10px;margin-bottom:2px;color:#52645b}
+.li-ok{padding:14px 8px;text-align:center;color:#174e3b;background:#e8f2e5;border-radius:9px;font-size:13px;font-weight:700}.li-ok i{display:block;font-style:normal;font-size:27px;line-height:1;margin-bottom:7px}
+.li-reminder{padding:13px 14px;border:1px solid #e0d3b7;background:#fff9ec;border-radius:10px;margin:14px 0 0;font-size:14px;color:#664a27}.li-reminder b{color:#664a27}.li-jump{display:inline-block;margin:10px 0 0;font-weight:700;font-size:14px;color:var(--pine);text-decoration:underline;text-underline-offset:3px}.li-form{scroll-margin-top:20px}
+@media(max-width:600px){.li-grid{grid-template-columns:1fr;gap:10px}.li-card{padding:12px}.li-mock{padding:11px}.li-card>p{font-size:14px}}
+@media print{.login-illustrated{display:none!important}}
+
 </style><header><strong>VocabFlow <small>Diagnostic Pro</small></strong><button class="noPrint" id="checkUpdate" type="button">检查更新</button><nav id="nav"></nav></header><div class="deviceNote noPrint" id="updateInfo" role="status" hidden></div><aside id="mark"></aside><main id="app"><p>若此处始终只有文字，请在 Safari、Chrome 或 Edge 中打开试用网址。文档预览器无法启动交互测评。</p></main><aside class="deviceNote noPrint"><span id="offlineState" role="status"></span><details><summary>添加到主屏幕</summary><p>iPhone 或 iPad：在 Safari 的分享菜单选择“添加到主屏幕”。安卓：在 Chrome 菜单中选择“安装应用”或“添加到主屏幕”。首次打开并准备好离线副本后，可从同一入口断网使用。换入口若出现新设备码，请联系卖家重新签发；使用相同授权 ID 恢复学习备份。</p></details></aside><footer>原创英语理解能力诊断及学习辅助工具。采用 CEFR 参考框架，18 个内部阶段由 VocabFlow 自定义。本产品不提供官方语言等级认证，不能替代雅思、四六级或其他正式考试。国内学习阶段仅供学习与选题参考，不作成绩换算。</footer><script>
 // Public verification key only. Private key remains with issuer.
 window.VF_DEVICE_ISSUER=Object.freeze({"kty":"EC","crv":"P-256","x":"kSh_jgsxc3zfYD1OqESliswfFfjbUe4Xtp-GG-qukbM","y":"KuPe1lmyTSVoDIHPjh75BxdwF_vXQQe-EUKNrFpS8f4"});
@@ -239,11 +262,24 @@ function confirmedStage(sessions){
 
 const tokenKey='vf.pro.token.device.v1';
 let entitlement=null,authBusy=false;
+function loginIllustrated(){
+ const panel=(n,title,description,mock)=>'<div class="li-card"><div class="li-heading"><span class="li-num">'+n+'</span>'+title+'</div><p>'+description+'</p><div class="li-mock" aria-hidden="true">'+mock+'</div></div>';
+ const top=label=>'<div class="li-mock-top"><span>'+label+'</span><span>操作示意</span></div>';
+ return '<div class="login-illustrated"><h3>首次登录 · 详细图解</h3><p class="li-caption">无需注册账号，也不需要下载 App。以下为操作示意，示例码不能用于激活。</p><div class="li-grid">'+
+ panel('01','先选定学习浏览器','点击卖家发来的学习网址。若需要离线学习，建议在获取设备码之前，就用 Safari、Chrome、Edge 或兼容的安卓系统浏览器打开。',top('微信 / 手机浏览器')+'<div class="li-menu"><div>右上角 ···</div><div>在浏览器打开（名称可能不同）</div></div><div class="li-browser"><span>iPhone · Safari</span><span>安卓 · 系统浏览器</span><span>电脑 · Edge / Chrome</span></div><span class="li-pointer">先确定长期学习的入口</span>')+
+ panel('02','复制你的设备识别码','向下找到“设备识别码”。等待生成后，点击“复制设备识别码”。若系统限制自动复制，请长按选择全部，再复制。',top('VocabFlow · 激活页面')+'<span class="li-line">设备识别码</span><span class="li-fakefield">VFD-1234…abcd（示例）</span><span class="li-fakebutton li-highlight">复制设备识别码</span><span class="li-pointer">↑ 点击这里复制</span>')+
+ panel('03','把设备码发给卖家','返回原购买平台的客服会话，把刚才复制的完整 VFD- 设备码发送给卖家。卖家会依据此码签发你的专属授权。',top('原购买平台 · 客服会话')+'<div class="li-chat"><div class="li-bubble out"><small>你</small>你好，这是我的设备码：<br>VFD-1234…abcd（示例）</div><div class="li-bubble in"><small>卖家</small>收到，这是你的专属授权码：<br>VFD1.示例…</div></div><span class="li-pointer">长按卖家发来的完整授权码并复制</span>')+
+ panel('04','粘贴授权码并验证','回到步骤 02 的同一浏览器。在“卖家发给你的授权码”输入框长按粘贴，点击“验证并进入测评”。',top('VocabFlow · 激活页面')+'<span class="li-line">卖家发给你的授权码</span><span class="li-fakefield li-highlight">VFD1.示例…（不可使用）</span><span class="li-pointer">↑ 在此粘贴完整授权码</span><span class="li-fakebutton">验证并进入测评</span>')+
+ panel('05','看到测评中心即完成','激活成功后，会自动进入测评中心。以后在同一浏览器打开原学习网址即可；不必每次输入授权码。',top('VocabFlow · 测评中心')+'<div class="li-ok"><i>✓</i>激活成功</div><span class="li-line">选择测评</span><div class="li-browser"><span>快速</span><span>标准</span><span>深度</span></div>')+
+ panel('06','收到自动激活链接怎么办？','如果卖家发的是自动激活链接，也可复制完整链接到步骤 02 的同一浏览器打开，自动验证。若微信打开方式不一致，优先使用手动授权码。',top('卖家消息 · 自动激活链接')+'<span class="li-line">买家专属激活链接</span><span class="li-fakefield">学习网址/#activate=…（示例）</span><span class="li-fakebutton">在原学习浏览器打开</span><span class="li-pointer">勿在另一个浏览器重新激活</span>')+
+ '</div><div class="li-reminder"><b>请牢记：</b>微信只是传递设备码和授权码的渠道。微信内置浏览器与 Safari 等可能拥有不同的设备身份。在哪里复制设备码，就在哪里激活；不要使用无痕模式或清除网站数据。若提示设备不匹配，请联系卖家补发。微信内置浏览器的离线功能并不保证可用。</div><a class="li-jump" href="#activationForm">已看懂，前往复制设备码和激活 ↓</a></div>';
+}
+
 function lockView(message=''){
  document.querySelector('#nav').replaceChildren();
  document.querySelector('#mark').textContent='';
  app.innerHTML=studyIntro('英语理解能力测评','在语法、词汇、同义替换与阅读中找到下一步练习的重点。')+
- '<section class="entry"><h2>激活本浏览器的个人学习授权</h2><p>本产品采用一次签发、浏览器专属授权。首次购买请按下面三步激活。</p><ol class="guide-steps"><li><b class="step">1</b><div><strong>复制设备识别码</strong><p>先确定以后使用的浏览器，再点击下方复制按钮。微信可传递授权码；如需离线学习，请优先用 Safari、Chrome、Edge 或兼容的安卓浏览器。</p></div></li><li><b class="step">2</b><div><strong>把设备码发给卖家</strong><p>回到原购买平台的客服会话，把 VFD- 开头的完整设备码发送给卖家，领取专属授权码。</p></div></li><li><b class="step">3</b><div><strong>粘贴授权码，进入测评</strong><p>收到 VFD1. 开头的授权码后，返回刚才获取设备码的同一浏览器，粘贴到下方并验证。不要把设备码当作授权码。</p></div></li></ol><p class="guide-tip">微信内置浏览器和手机系统浏览器可能拥有不同的设备码。请勿随意切换浏览器、使用无痕模式或清除网站数据。</p><p><small>授权版本：2026.11.28.6 · 旧 VF1 试用码已停用。</small></p><label for="deviceCode">设备识别码</label><textarea id="deviceCode" readonly rows="2">正在生成…</textarea><button data-cmd="copydevice">复制设备识别码</button><p><small>复制后，请发给原购买平台的卖家客服。</small></p><label for="token">卖家发给你的授权码</label><textarea id="token" placeholder="VFD1.…" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button data-cmd="activate" class="primary">验证并进入测评</button><p role="status" id="licenseStatus"></p></section>'+helpPage(false);
+ '<section class="entry"><h2>激活本浏览器的个人学习授权</h2><p>本产品采用一次签发、浏览器专属授权。首次购买请参考下方图解完成激活。</p>'+loginIllustrated()+'<div id="activationForm" class="li-form" tabindex="-1"><p><small>授权版本：2026.11.28.7 · 旧 VF1 试用码已停用。</small></p><label for="deviceCode">设备识别码</label><textarea id="deviceCode" readonly rows="2">正在生成…</textarea><button data-cmd="copydevice">复制设备识别码</button><p><small>复制后，请发给原购买平台的卖家客服。</small></p><label for="token">卖家发给你的授权码</label><textarea id="token" placeholder="VFD1.…" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button data-cmd="activate" class="primary">验证并进入测评</button><p role="status" id="licenseStatus"></p></div></section>'+helpPage(false);
  const status=document.querySelector('#licenseStatus'),field=document.querySelector('#deviceCode');
  status.textContent=message;
  VFDevice.code().then(x=>{if(field.isConnected)field.value=x}).catch(e=>{if(field.isConnected){field.value='';status.textContent=e.message}});

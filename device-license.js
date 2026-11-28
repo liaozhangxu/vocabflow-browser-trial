@@ -27,8 +27,11 @@
   if(rest.length||version!=='VFD1'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id||'')||!/^[0-9a-f]{64}$/.test(device||'')||!/^[A-Za-z0-9_-]{86}$/.test(sig||''))throw Error('请粘贴卖家为本浏览器签发的完整 VFD1 授权码');
   const pair=await identity();
   if(device!==await fingerprint(pair))throw Error('授权码与当前浏览器不匹配，请联系卖家');
-  const bytes=un64(sig),issuer=await crypto.subtle.importKey('jwk',window.VF_DEVICE_ISSUER,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
-  if(b64(bytes)!==sig||!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},issuer,bytes,enc.encode([version,id,device].join('.'))))throw Error('授权签名无效，请联系卖家');
+  const bytes=un64(sig),payload=enc.encode([version,id,device].join('.'));
+  if(b64(bytes)!==sig)throw Error('授权签名无效，请联系卖家');
+  let verified=false;
+  for(const jwk of (window.VF_DEVICE_ISSUERS||[window.VF_DEVICE_ISSUER])){try{const issuer=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},issuer,bytes,payload)){verified=true;break}}catch{}}
+  if(!verified)throw Error('授权签名无效，请联系卖家');
   const challenge=crypto.getRandomValues(new Uint8Array(32)),proof=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},pair.privateKey,challenge);
   if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pair.publicKey,proof,challenge))throw Error('本地设备密钥异常');
   return id;

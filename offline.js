@@ -1,55 +1,19 @@
-(() => {
- const button=document.getElementById('checkUpdate');
- const info=document.getElementById('updateInfo');
- const status=document.getElementById('offlineState');
- const workers=navigator.serviceWorker;
- const tell=text=>{info.hidden=false;info.textContent=text;};
- if(!workers){
-   button.onclick=()=>tell('请联网用 Safari、Chrome 或 Edge 打开原网址检查更新。');
-   status.textContent='当前浏览器无法准备离线副本。';
-   return;
- }
- let registration;
- let checking=false;
- let applying=false;
- function render(){
-   const ready=registration?.waiting && workers.controller;
-   button.textContent=ready?'使用新版':'检查更新';
-   button.disabled=checking || applying;
-   if(ready)tell('新版已下载。点击“使用新版”可保留学习记录并重新打开网页。');
-   status.textContent=workers.controller?'此浏览器已准备好离线使用。':'正在准备离线副本…';
- }
- function watch(worker){
-   if(!worker)return;
-   worker.addEventListener('statechange',()=>{
-     if(worker.state==='redundant' && !registration.waiting)tell('更新未完成，请联网重试。');
-     render();
-   });
- }
- const connect=async()=>{
-   registration=await workers.register('./sw.js',{updateViaCache:'none'});
-   watch(registration.installing);
-   registration.addEventListener('updatefound',()=>{watch(registration.installing);render();});
-   render();
- };
- workers.addEventListener('controllerchange',()=>{if(applying)location.reload();else render();});
- button.onclick=async()=>{
-   if(registration?.waiting && workers.controller){
-     applying=true;
-     render();
-     registration.waiting.postMessage({type:'VF_ACTIVATE_UPDATE'});
-     return;
-   }
-   if(!navigator.onLine){tell('当前离线。联网后可检查更新。');return;}
-   checking=true;
-   render();
-   tell('正在检查更新…');
-   try{
-     if(!registration)await connect();
-     await registration.update();
-     if(!registration.waiting)tell(registration.installing?'正在下载新版…':'已是最新版。');
-   }catch{tell('未能检查更新，请确认网络连接后重试。');}
-   finally{checking=false;render();}
- };
- connect().catch(()=>{status.textContent='离线副本准备失败，请联网后点击检查更新。';});
+(()=>{
+const button=document.getElementById('checkUpdate'),info=document.getElementById('updateInfo'),status=document.getElementById('offlineState'),workers=navigator.serviceWorker;
+const tell=t=>{info.hidden=false;info.textContent=t};
+button.textContent='监测新版本';
+if(!workers){status.textContent='当前浏览器无法准备离线副本。';button.onclick=()=>{if(navigator.onLine)location.reload();else tell('当前离线，请联网后重试。')};return}
+let reg,checking=false,applying=false,hadController=!!workers.controller,pendingReload=false;
+const busy=()=>{try{return !!window.vfUpdateBusy?.()}catch{return true}};
+function reloadWhenSafe(){if(!pendingReload)return;if(busy()){tell('新版已准备好，完成当前测评后自动刷新。');return}pendingReload=false;location.reload()}
+function apply(){if(!reg?.waiting||applying)return;if(busy()){tell('新版已下载，完成当前测评后自动更新。');return}applying=true;button.disabled=true;tell('新版已下载，正在自动刷新…');reg.waiting.postMessage({type:'VF_ACTIVATE_UPDATE'});setTimeout(()=>{if(applying){applying=false;button.disabled=false;check(true)}},15000)}
+function watch(w){if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed')setTimeout(apply,0);if(w.state==='redundant'&&!reg?.waiting)tell('新版下载未完成，将在联网时重试。')})}
+workers.addEventListener('controllerchange',()=>{status.textContent='此浏览器已准备好离线使用。';if(hadController||applying){pendingReload=true;applying=false;reloadWhenSafe()}hadController=true});
+let connecting;
+async function connect(){if(reg)return reg;if(!connecting)connecting=workers.register('./sw.js',{updateViaCache:'none'}).then(x=>{reg=x;watch(reg.installing);reg.addEventListener('updatefound',()=>watch(reg.installing));status.textContent=workers.controller?'此浏览器已准备好离线使用。':'正在准备离线副本…';apply();return reg}).finally(()=>connecting=null);return connecting}
+async function check(manual=false){if(checking||applying)return;if(!navigator.onLine){if(manual)tell('当前离线，联网后自动监测新版。');return}checking=true;button.disabled=true;if(manual)tell('正在监测新版本…');try{await connect();await reg.update();if(reg.waiting)apply();else if(manual)tell(reg.installing?'正在下载新版，完成后自动刷新。':'暂未检测到新版本。')}catch{if(manual)tell('未能监测新版，请确认网络后重试。')}finally{checking=false;button.disabled=applying}}
+button.onclick=()=>check(true);
+window.addEventListener('online',()=>check());window.addEventListener('pageshow',()=>check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+setInterval(()=>{if(!document.hidden)check()},60000);setInterval(()=>{if(!document.hidden){apply();reloadWhenSafe()}},2000);
+check();
 })();

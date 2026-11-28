@@ -1,0 +1,42 @@
+{
+  "batch": "2026-11-28-01",
+  "baseCount": 515,
+  "added": 84,
+  "total": 599,
+  "range": [
+    "VF-0516",
+    "VF-0599"
+  ],
+  "byModule": [
+    18,
+    18,
+    18,
+    30
+  ],
+  "byBand": [
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+  ],
+  "readingPassages": 6,
+  "answerPositions": [
+    28,
+    28,
+    28
+  ],
+  "checks": [
+    "unique IDs",
+    "normalized exact-stem deduplication",
+    "three distinct options",
+    "answer index and explanations",
+    "topic and stage schema",
+    "five questions per passage",
+    "old objects identical",
+    "scoring and crypto unchanged",
+    "JS syntax"
+  ],
+  "limitations": "Difficulty labels are editorial, not empirically calibrated. No human second review or browser rendering. 1500-new-item acceptance milestone not reached."
+}

@@ -1,0 +1,9 @@
+name = "vocabflow-license"
+main = "worker.mjs"
+compatibility_date = "2025-04-01"
+[vars]
+APP_ORIGIN = "https://liaozhangxu.github.io"
+[[d1_databases]]
+binding = "DB"
+database_name = "vocabflow-license"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

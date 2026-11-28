@@ -1,41 +1,55 @@
 (() => {
+ const button=document.getElementById('checkUpdate');
+ const info=document.getElementById('updateInfo');
  const status=document.getElementById('offlineState');
- if(!('serviceWorker' in navigator)){
-   status.textContent='当前可在线使用。需要离线学习时，请用 Safari 或 Chrome 打开。';
+ const workers=navigator.serviceWorker;
+ const tell=text=>{info.hidden=false;info.textContent=text;};
+ if(!workers){
+   button.onclick=()=>tell('请联网用 Safari、Chrome 或 Edge 打开原网址检查更新。');
+   status.textContent='当前浏览器无法准备离线副本。';
    return;
  }
- let requestedUpdate=false;
- const unavailable=()=>{status.textContent='离线副本准备失败，请联网刷新重试。'};
- navigator.serviceWorker.addEventListener('controllerchange',()=>{
-   if(requestedUpdate)location.reload();
- });
- navigator.serviceWorker.register('./sw.js').then(registration=>{
-   function showStatus(){
-     if(!registration.waiting||!navigator.serviceWorker.controller){
-       status.textContent=navigator.serviceWorker.controller?'此浏览器已准备好离线使用。':'正在准备离线副本…';
-       return;
-     }
-     const button=document.createElement('button');
-     button.textContent='使用新版';
-     button.onclick=()=>{
-       if(!registration.waiting){location.reload();return}
-       requestedUpdate=true;
-       button.disabled=true;
-       registration.waiting.postMessage({type:'VF_ACTIVATE_UPDATE'});
-     };
-     status.replaceChildren('新版已就绪，已保存的进度可接着使用。 ',button);
-   }
-   function watch(worker){
-     if(!worker)return;
-     worker.addEventListener('statechange',()=>{
-       if(worker.state==='redundant'&&!registration.active)unavailable();
-       else showStatus();
-     });
-   }
+ let registration;
+ let checking=false;
+ let applying=false;
+ function render(){
+   const ready=registration?.waiting && workers.controller;
+   button.textContent=ready?'使用新版':'检查更新';
+   button.disabled=checking || applying;
+   if(ready)tell('新版已下载。点击“使用新版”可保留学习记录并重新打开网页。');
+   status.textContent=workers.controller?'此浏览器已准备好离线使用。':'正在准备离线副本…';
+ }
+ function watch(worker){
+   if(!worker)return;
+   worker.addEventListener('statechange',()=>{
+     if(worker.state==='redundant' && !registration.waiting)tell('更新未完成，请联网重试。');
+     render();
+   });
+ }
+ const connect=async()=>{
+   registration=await workers.register('./sw.js',{updateViaCache:'none'});
    watch(registration.installing);
-   registration.addEventListener('updatefound',()=>watch(registration.installing));
-   navigator.serviceWorker.addEventListener('controllerchange',showStatus);
-   navigator.serviceWorker.ready.then(showStatus);
-   showStatus();
- }).catch(unavailable);
+   registration.addEventListener('updatefound',()=>{watch(registration.installing);render();});
+   render();
+ };
+ workers.addEventListener('controllerchange',()=>{if(applying)location.reload();else render();});
+ button.onclick=async()=>{
+   if(registration?.waiting && workers.controller){
+     applying=true;
+     render();
+     registration.waiting.postMessage({type:'VF_ACTIVATE_UPDATE'});
+     return;
+   }
+   if(!navigator.onLine){tell('当前离线。联网后可检查更新。');return;}
+   checking=true;
+   render();
+   tell('正在检查更新…');
+   try{
+     if(!registration)await connect();
+     await registration.update();
+     if(!registration.waiting)tell(registration.installing?'正在下载新版…':'已是最新版。');
+   }catch{tell('未能检查更新，请确认网络连接后重试。');}
+   finally{checking=false;render();}
+ };
+ connect().catch(()=>{status.textContent='离线副本准备失败，请联网后点击检查更新。';});
 })();

@@ -171,7 +171,7 @@ function lockView(message=''){
  document.querySelector('#nav').replaceChildren();
  document.querySelector('#mark').textContent='';
  app.innerHTML=studyIntro('英语理解能力测评','在语法、词汇、同义替换与阅读中找到下一步练习的重点。')+
- '<section class="entry"><h2>激活本浏览器的个人学习授权</h2><p>请先在最终使用的浏览器或桌面应用中打开本页，再复制设备识别码给卖家获取专属授权码。请勿清理网站数据。</p><label for="deviceCode">设备识别码</label><textarea id="deviceCode" readonly rows="2">正在生成…</textarea><button data-cmd="copydevice">复制设备识别码</button><label for="token">授权码</label><textarea id="token" placeholder="VFD1.…" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button data-cmd="activate" class="primary">验证并进入测评</button><p role="status" id="licenseStatus"></p></section>';
+ '<section class="entry"><h2>激活本浏览器的个人学习授权</h2><p>请在实际使用的浏览器或桌面应用中打开本页，复制设备识别码给卖家。收到专属激活网址后，用同一浏览器打开即可；也可手动粘贴授权码。请勿清理网站数据。</p><label for="deviceCode">设备识别码</label><textarea id="deviceCode" readonly rows="2">正在生成…</textarea><button data-cmd="copydevice">复制设备识别码</button><label for="token">授权码</label><textarea id="token" placeholder="VFD1.…" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button data-cmd="activate" class="primary">验证并进入测评</button><p role="status" id="licenseStatus"></p></section>';
  const status=document.querySelector('#licenseStatus'),field=document.querySelector('#deviceCode');
  status.textContent=message;
  VFDevice.code().then(x=>{if(field.isConnected)field.value=x}).catch(e=>{if(field.isConnected){field.value='';status.textContent=e.message}});
@@ -184,10 +184,26 @@ async function unlock(code){
  lastSaved=stored;db=records;entitlement=id;document.querySelector('#mark').textContent='VocabFlow · 本浏览器授权 '+id;
  render();
 }
-async function boot(){
- try{const code=localStorage.getItem(tokenKey);if(code)await unlock(code);else lockView()}
- catch(e){lockView(e.message)}
+function takeActivationLink(){
+ const hash=location.hash;
+ if(!hash.startsWith('#activate='))return null;
+ history.replaceState(history.state,'',location.pathname+location.search);
+ try{const code=decodeURIComponent(hash.slice(10));if(code.length>240)throw Error();return code}catch{throw Error('激活网址格式有误，请使用卖家提供的完整链接')}
 }
+async function activateFromLink(){
+ let code;
+ try{code=takeActivationLink();if(!code)return false;
+ const incoming=await VFDevice.verify(code);
+ if(entitlement&&incoming!==entitlement&&!confirm('本浏览器已有授权，是否切换到新的授权？原学习记录仍保留。'))return true;
+ await unlock(code);return true;
+ }catch(e){if(entitlement){alert(e.message);return true}lockView(e.message);return true}
+}
+async function boot(){
+ try{const code=localStorage.getItem(tokenKey);if(code){try{await unlock(code)}catch(e){lockView(e.message)}}else lockView();
+ await activateFromLink();
+ }catch(e){lockView(e.message)}
+}
+window.addEventListener('hashchange',()=>{activateFromLink()});
 function backup(){
  const blob=new Blob([JSON.stringify({format:'VocabFlow/1',license:entitlement,sessions:db.sessions})],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');

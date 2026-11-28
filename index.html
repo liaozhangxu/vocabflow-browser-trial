@@ -146,7 +146,7 @@ html,body{max-width:100%;overflow-x:clip}#app,main,.section-head,.vf-start-contr
 window.VF_DEVICE_ISSUER=Object.freeze({"kty":"EC","crv":"P-256","x":"kSh_jgsxc3zfYD1OqESliswfFfjbUe4Xtp-GG-qukbM","y":"KuPe1lmyTSVoDIHPjh75BxdwF_vXQQe-EUKNrFpS8f4"});
 
 // Additional seller-link issuer; retain the original issuer for existing customers.
-window.VF_DEVICE_ISSUERS=Object.freeze([window.VF_DEVICE_ISSUER,Object.freeze({"kty":"EC","crv":"P-256","x":"SeCTA9iJGl5XSKQfnWszD9482XEN8tT85cge-XLJuIo","y":"UWJ2_BbbwccXTo9Borp5d-31njdFHioBSI9UOxlAKpM"})]);
+window.VF_DEVICE_ISSUERS=Object.freeze([window.VF_DEVICE_ISSUER,Object.freeze({"kty":"EC","crv":"P-256","x":"SeCTA9iJGl5XSKQfnWszD9482XEN8tT85cge-XLJuIo","y":"UWJ2_BbbwccXTo9Borp5d-31njdFHioBSI9UOxlAKpM"}),Object.freeze({"kty":"EC","crv":"P-256","x":"Z3x_xXkqMQzGs2J94OAjyUEjhTmaruFlDPJo4NJEoBg","y":"OLaR0kWPnJ5h_UP6Q086n8bL4plU-l8El-r1da5ilyE"})]);
 
 </script><script>
 (()=>{'use strict';
@@ -291,7 +291,7 @@ function lockView(message=''){
  document.querySelector('#nav').replaceChildren();
  document.querySelector('#mark').textContent='';
  app.innerHTML=studyIntro('英语理解能力测评','在语法、词汇、同义替换与阅读中找到下一步练习的重点。')+
- '<section class="entry"><h2>激活本浏览器的个人学习授权</h2><p>本产品采用一次签发、浏览器专属授权。首次购买请参考下方图解完成激活。</p>'+loginIllustrated()+'<div id="activationForm" class="li-form" tabindex="-1"><p><small>授权版本：2026.11.28.15 · 旧 VF1 试用码已停用。</small></p><label for="deviceCode">设备识别码</label><textarea id="deviceCode" readonly rows="2">正在生成…</textarea><button data-cmd="copydevice">复制设备识别码</button><p><small>复制后，请发给原购买平台的卖家客服。</small></p><label for="token">卖家发给你的授权码</label><textarea id="token" placeholder="VFD1.…" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button data-cmd="activate" class="primary">验证并进入测评</button><p role="status" id="licenseStatus"></p></div></section>'+helpPage(false);
+ '<section class="entry"><h2>激活本浏览器的个人学习授权</h2><p>本产品采用一次签发、浏览器专属授权。首次购买请参考下方图解完成激活。</p>'+loginIllustrated()+'<div id="activationForm" class="li-form" tabindex="-1"><p><small>授权版本：2026.11.28.16 · 旧 VF1 试用码已停用。</small></p><label for="deviceCode">设备识别码</label><textarea id="deviceCode" readonly rows="2">正在生成…</textarea><button data-cmd="copydevice">复制设备识别码</button><p><small>复制后，请发给原购买平台的卖家客服。</small></p><label for="token">卖家发给你的授权码</label><textarea id="token" placeholder="VFD1.…" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button data-cmd="activate" class="primary">验证并进入测评</button><p role="status" id="licenseStatus"></p></div></section>'+helpPage(false);
  const status=document.querySelector('#licenseStatus'),field=document.querySelector('#deviceCode');
  status.textContent=message;
  VFDevice.code().then(x=>{if(field.isConnected)field.value=x}).catch(e=>{if(field.isConnected){field.value='';status.textContent=e.message}});

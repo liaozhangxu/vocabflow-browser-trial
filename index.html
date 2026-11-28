@@ -129,6 +129,11 @@ section>svg[role="img"]{margin:18px auto 24px;width:min(100%,380px)}.grid articl
 @media(max-width:600px){.li-grid{grid-template-columns:1fr;gap:10px}.li-card{padding:12px}.li-mock{padding:11px}.li-card>p{font-size:14px}}
 @media print{.login-illustrated{display:none!important}}
 
+
+.login-illustrated{background:#f7faf5;border:1px solid var(--line);padding:12px 14px;border-radius:12px;margin:14px 0}.login-illustrated>summary{font-size:16px;font-weight:700;color:var(--pine);min-height:44px;display:list-item;padding:10px 0}.login-illustrated[open]>summary{margin-bottom:10px;border-bottom:1px solid var(--line)}.login-illustrated:not([open]){padding-block:2px}
+.extra-intro{background:#e8f0e5}.extra-intro h2{font-size:clamp(21px,4vw,29px)}.extra-tools{display:flex;gap:12px;flex-wrap:wrap}.extra-tools button{flex:1;min-width:170px}.extra-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.extra-form label{display:flex;flex-direction:column;align-items:stretch;font-weight:650;gap:6px;min-width:0}.extra-form input,.extra-form select{width:100%;min-width:0;background:#f8faf7;border:1px solid #cbd8ca;border-radius:9px;padding:10px;font:inherit;color:var(--ink);min-height:46px}.extra-disclaimer{font-size:13px;color:#65512e;background:#fff8e9;border-left:3px solid #bd9659;padding:11px 13px;border-radius:6px;line-height:1.6}.extra-result{background:#f0f6ee;border:1px solid #cbdcc9;border-radius:14px;padding:20px;margin:20px 0;scroll-margin-top:14px}.extra-result h2{font-size:clamp(26px,5vw,39px);color:var(--pine);margin-top:6px}.extra-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.extra-metrics>div{background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.extra-metrics b{display:block;font-size:19px;color:var(--pine)}.extra-bars{display:grid;gap:10px;margin:16px 0}.extra-bars>div{display:grid;grid-template-columns:105px 1fr 45px;align-items:center;gap:8px;font-size:13px}.extra-bars progress{margin:0}.word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}.word-tile{display:block;position:relative;min-width:0;cursor:pointer}.word-tile input{position:absolute;width:1px;height:1px;opacity:0}.word-tile span{display:grid;place-items:center;min-height:49px;border:1px solid #cbd8ca;background:white;border-radius:9px;padding:7px;text-align:center;font:500 15px/1.35 system-ui;overflow-wrap:anywhere}.word-tile input:checked+span{color:white;background:var(--pine);border-color:var(--pine)}.word-tile input:focus-visible+span{outline:3px solid #b06b2b;outline-offset:2px}
+@media(max-width:600px){.extra-form{grid-template-columns:1fr;gap:12px}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.extra-result{padding:15px}.extra-tools button{width:100%}.extra-bars>div{grid-template-columns:87px 1fr 38px}}
+
 </style><header><strong>VocabFlow <small>Diagnostic Pro</small></strong><button class="noPrint" id="checkUpdate" type="button">检查更新</button><nav id="nav"></nav></header><div class="deviceNote noPrint" id="updateInfo" role="status" hidden></div><aside id="mark"></aside><main id="app"><p>若此处始终只有文字，请在 Safari、Chrome 或 Edge 中打开试用网址。文档预览器无法启动交互测评。</p></main><aside class="deviceNote noPrint"><span id="offlineState" role="status"></span><details><summary>添加到主屏幕</summary><p>iPhone 或 iPad：在 Safari 的分享菜单选择“添加到主屏幕”。安卓：在 Chrome 菜单中选择“安装应用”或“添加到主屏幕”。首次打开并准备好离线副本后，可从同一入口断网使用。换入口若出现新设备码，请联系卖家重新签发；使用相同授权 ID 恢复学习备份。</p></details></aside><footer>原创英语理解能力诊断及学习辅助工具。采用 CEFR 参考框架，18 个内部阶段由 VocabFlow 自定义。本产品不提供官方语言等级认证，不能替代雅思、四六级或其他正式考试。国内学习阶段仅供学习与选题参考，不作成绩换算。</footer><script>
 // Public verification key only. Private key remains with issuer.
 window.VF_DEVICE_ISSUER=Object.freeze({"kty":"EC","crv":"P-256","x":"kSh_jgsxc3zfYD1OqESliswfFfjbUe4Xtp-GG-qukbM","y":"KuPe1lmyTSVoDIHPjh75BxdwF_vXQQe-EUKNrFpS8f4"});
@@ -265,21 +270,21 @@ let entitlement=null,authBusy=false;
 function loginIllustrated(){
  const panel=(n,title,description,mock)=>'<div class="li-card"><div class="li-heading"><span class="li-num">'+n+'</span>'+title+'</div><p>'+description+'</p><div class="li-mock" aria-hidden="true">'+mock+'</div></div>';
  const top=label=>'<div class="li-mock-top"><span>'+label+'</span><span>操作示意</span></div>';
- return '<div class="login-illustrated"><h3>首次登录 · 详细图解</h3><p class="li-caption">无需注册账号，也不需要下载 App。以下为操作示意，示例码不能用于激活。</p><div class="li-grid">'+
+ return '<details class="login-illustrated"><summary>首次登录 · 点击查看六步图解</summary><p class="li-caption">无需注册账号，也不需要下载 App。以下为操作示意，示例码不能用于激活。</p><div class="li-grid">'+
  panel('01','先选定学习浏览器','点击卖家发来的学习网址。若需要离线学习，建议在获取设备码之前，就用 Safari、Chrome、Edge 或兼容的安卓系统浏览器打开。',top('微信 / 手机浏览器')+'<div class="li-menu"><div>右上角 ···</div><div>在浏览器打开（名称可能不同）</div></div><div class="li-browser"><span>iPhone · Safari</span><span>安卓 · 系统浏览器</span><span>电脑 · Edge / Chrome</span></div><span class="li-pointer">先确定长期学习的入口</span>')+
  panel('02','复制你的设备识别码','向下找到“设备识别码”。等待生成后，点击“复制设备识别码”。若系统限制自动复制，请长按选择全部，再复制。',top('VocabFlow · 激活页面')+'<span class="li-line">设备识别码</span><span class="li-fakefield">VFD-1234…abcd（示例）</span><span class="li-fakebutton li-highlight">复制设备识别码</span><span class="li-pointer">↑ 点击这里复制</span>')+
  panel('03','把设备码发给卖家','返回原购买平台的客服会话，把刚才复制的完整 VFD- 设备码发送给卖家。卖家会依据此码签发你的专属授权。',top('原购买平台 · 客服会话')+'<div class="li-chat"><div class="li-bubble out"><small>你</small>你好，这是我的设备码：<br>VFD-1234…abcd（示例）</div><div class="li-bubble in"><small>卖家</small>收到，这是你的专属授权码：<br>VFD1.示例…</div></div><span class="li-pointer">长按卖家发来的完整授权码并复制</span>')+
  panel('04','粘贴授权码并验证','回到步骤 02 的同一浏览器。在“卖家发给你的授权码”输入框长按粘贴，点击“验证并进入测评”。',top('VocabFlow · 激活页面')+'<span class="li-line">卖家发给你的授权码</span><span class="li-fakefield li-highlight">VFD1.示例…（不可使用）</span><span class="li-pointer">↑ 在此粘贴完整授权码</span><span class="li-fakebutton">验证并进入测评</span>')+
  panel('05','看到测评中心即完成','激活成功后，会自动进入测评中心。以后在同一浏览器打开原学习网址即可；不必每次输入授权码。',top('VocabFlow · 测评中心')+'<div class="li-ok"><i>✓</i>激活成功</div><span class="li-line">选择测评</span><div class="li-browser"><span>快速</span><span>标准</span><span>深度</span></div>')+
  panel('06','收到自动激活链接怎么办？','如果卖家发的是自动激活链接，也可复制完整链接到步骤 02 的同一浏览器打开，自动验证。若微信打开方式不一致，优先使用手动授权码。',top('卖家消息 · 自动激活链接')+'<span class="li-line">买家专属激活链接</span><span class="li-fakefield">学习网址/#activate=…（示例）</span><span class="li-fakebutton">在原学习浏览器打开</span><span class="li-pointer">勿在另一个浏览器重新激活</span>')+
- '</div><div class="li-reminder"><b>请牢记：</b>微信只是传递设备码和授权码的渠道。微信内置浏览器与 Safari 等可能拥有不同的设备身份。在哪里复制设备码，就在哪里激活；不要使用无痕模式或清除网站数据。若提示设备不匹配，请联系卖家补发。微信内置浏览器的离线功能并不保证可用。</div><a class="li-jump" href="#activationForm">已看懂，前往复制设备码和激活 ↓</a></div>';
+ '</div><div class="li-reminder"><b>请牢记：</b>微信只是传递设备码和授权码的渠道。微信内置浏览器与 Safari 等可能拥有不同的设备身份。在哪里复制设备码，就在哪里激活；不要使用无痕模式或清除网站数据。若提示设备不匹配，请联系卖家补发。微信内置浏览器的离线功能并不保证可用。</div><a class="li-jump" href="#activationForm">已看懂，前往复制设备码和激活 ↓</a></details>';
 }
 
 function lockView(message=''){
  document.querySelector('#nav').replaceChildren();
  document.querySelector('#mark').textContent='';
  app.innerHTML=studyIntro('英语理解能力测评','在语法、词汇、同义替换与阅读中找到下一步练习的重点。')+
- '<section class="entry"><h2>激活本浏览器的个人学习授权</h2><p>本产品采用一次签发、浏览器专属授权。首次购买请参考下方图解完成激活。</p>'+loginIllustrated()+'<div id="activationForm" class="li-form" tabindex="-1"><p><small>授权版本：2026.11.28.7 · 旧 VF1 试用码已停用。</small></p><label for="deviceCode">设备识别码</label><textarea id="deviceCode" readonly rows="2">正在生成…</textarea><button data-cmd="copydevice">复制设备识别码</button><p><small>复制后，请发给原购买平台的卖家客服。</small></p><label for="token">卖家发给你的授权码</label><textarea id="token" placeholder="VFD1.…" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button data-cmd="activate" class="primary">验证并进入测评</button><p role="status" id="licenseStatus"></p></div></section>'+helpPage(false);
+ '<section class="entry"><h2>激活本浏览器的个人学习授权</h2><p>本产品采用一次签发、浏览器专属授权。首次购买请参考下方图解完成激活。</p>'+loginIllustrated()+'<div id="activationForm" class="li-form" tabindex="-1"><p><small>授权版本：2026.11.28.8 · 旧 VF1 试用码已停用。</small></p><label for="deviceCode">设备识别码</label><textarea id="deviceCode" readonly rows="2">正在生成…</textarea><button data-cmd="copydevice">复制设备识别码</button><p><small>复制后，请发给原购买平台的卖家客服。</small></p><label for="token">卖家发给你的授权码</label><textarea id="token" placeholder="VFD1.…" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button data-cmd="activate" class="primary">验证并进入测评</button><p role="status" id="licenseStatus"></p></div></section>'+helpPage(false);
  const status=document.querySelector('#licenseStatus'),field=document.querySelector('#deviceCode');
  status.textContent=message;
  VFDevice.code().then(x=>{if(field.isConnected)field.value=x}).catch(e=>{if(field.isConnected){field.value='';status.textContent=e.message}});
@@ -390,7 +395,7 @@ function home(){
  const remaining=bank.length-new Set(all().map(r=>r.id)).size;
  const start='<label>起始难度 <select id="start">'+levels.map((l,i)=>'<option value="'+(3*i+1)+'" '+(i===2?'selected':'')+'>'+l+' · '+localStages[i]+'</option>').join('')+'</select></label>';
  const cards=Object.entries(modes).map(([m,n],i)=>'<article><h3>'+m+'测评</h3><p>'+['初步定位综合能力范围。','查看四项能力与待补强知识点。','扩大采样，细看专项差异。'][i]+'</p><small>'+n+' 道未见题</small>'+btn('开始'+m+'测评','start',m,'primary')+'</article>').join('');
- return studyIntro('英语能力测评','本机已完成 '+reports().length+' 次测评，题库中还有 '+remaining+' 道未见题。')+'<div class="section-head"><h2>选择测评</h2>'+start+'</div><div class="grid mode-cards">'+cards+'</div>'+transferPanel()+(reports().length?section('最近一次测评',btn('查看诊断报告','tab','诊断报告')):'')+section('服务评价','<p>欢迎反馈发货、激活、产品体验及售后服务。评价自愿，不影响任何学习权益。</p>'+btn('评价我们的服务','tab','服务评价'));
+ return studyIntro('英语能力测评','本机已完成 '+reports().length+' 次测评，题库中还有 '+remaining+' 道未见题。')+'<div class="section-head"><h2>选择测评</h2>'+start+'</div><div class="grid mode-cards">'+cards+'</div>'+section('学习工具 · 全程离线','<div class="extra-tools">'+btn('备考指导 · 制定学习计划','tab','备考指导','primary')+btn('词汇量检测 · 三页自测','tab','词汇量检测')+'</div>')+transferPanel()+(reports().length?section('最近一次测评',btn('查看诊断报告','tab','诊断报告')):'')+section('服务评价','<p>欢迎反馈发货、激活、产品体验及售后服务。评价自愿，不影响任何学习权益。</p>'+btn('评价我们的服务','tab','服务评价'));
 }
 function launch(mode,ids,start){
  if(active()){tab='测评中心';return}
@@ -508,14 +513,104 @@ function helpPage(unlocked=true){
  item('05　离线学习与添加到主屏幕','<ol><li>iPhone / iPad：使用 Safari；安卓：使用支持离线缓存的系统浏览器或 Chrome；电脑：使用 Edge / Chrome。</li><li>联网打开并激活，确认页面显示“此浏览器已准备好离线使用”，再测试断网重新打开。</li><li>需要桌面入口时，在浏览器分享或菜单中选择“添加到主屏幕”或“安装应用”。若桌面入口生成新的设备码，需要联系卖家补发。</li></ol><p class="guide-tip">微信等内置浏览器可能无法缓存离线副本，不能保证离线使用。设备支持情况以实际测试为准。</p>')+
  item('06　备份、恢复与数据安全','<p>答题、错题和报告存储在本地浏览器，不会自动同步到云端。定期导出 JSON 学习备份并自行保管。无痕模式、清除浏览器数据或卸载浏览器可能导致记录丢失。恢复时应使用同一授权 ID。</p>'+backupBtns)+
  item('07　激活失败 / 联系客服','<ul><li>提示设备不匹配：请确认获取设备码与激活使用的是同一个浏览器。</li><li>提示签名无效：核对授权码是否完整，并检查更新；仍无法激活时，请联系卖家核实。</li><li>提示无法准备离线副本：换用支持离线缓存的浏览器，必要时申请新授权。</li><li>如需帮助，请在原购买平台客服会话发送错误提示截图、设备码和问题描述。不要公开授权码或学习备份。</li></ul>')+
+ item('09　备考指导与词汇量检测','<p>激活后进入相应导航。备考指导按考试、目标、词汇和时间进行内部规则估算，不是真实成功概率；词汇量检测为三页自报识词测试，结果仅供参考。两项均在本机计算，不需联网 AI。新工具设置和结果保存在本浏览器，暂不包含在原有学习 JSON 备份中。</p>')+
  item('08　服务评价','<p>进入测评后，选择“服务评价”，填写评分及建议，再复制或分享给原购买平台客服。评价自愿，不影响授权和售后。</p>'+(unlocked?btn('前往服务评价','tab','服务评价'):''))+
  '</section>'+authorNote();
 }
 
+
+/* Independent offline planning and vocabulary tools; not part of diagnostic scoring. */
+const vfExamProfiles=Object.freeze([
+ {id:'middle',name:'中考英语',targets:[['基础达标',1600,55],['稳定提升',2200,85]]},
+ {id:'gaokao',name:'高考英语',targets:[['基础巩固',2500,90],['综合提升',3500,150],['高分冲刺',4500,220]]},
+ {id:'cet4',name:'大学英语四级 CET-4',targets:[['425 分目标',4200,140],['500 分目标',5000,200]]},
+ {id:'cet6',name:'大学英语六级 CET-6',targets:[['425 分目标',5500,180],['500 分目标',6500,260]]},
+ {id:'ielts',name:'IELTS 雅思',targets:[['5.5 目标',4500,180],['6.0 目标',5500,230],['6.5 目标',6500,300],['7.0 目标',8000,400],['7.5+ 目标',9500,520]]},
+ {id:'toefl',name:'TOEFL 托福',targets:[['基础巩固',5000,200],['综合提升',7000,320],['高阶冲刺',9000,450]]},
+ {id:'general',name:'CEFR 通用英语',targets:[['A1',600,45],['A2',1500,90],['B1',3000,150],['B2',5000,250],['C1',8000,400],['C2',11000,600]]}
+]);
+const vfWordTiers=[
+ ['water','sister','open','garden','bread','happy','teacher','morning','chair','listen','window','small'],
+ ['borrow','journey','weather','repair','quietly','invite','prefer','station','promise','healthy','entrance','suddenly'],
+ ['afford','achieve','maintain','evidence','essential','hesitate','complaint','reliable','benefit','investigate','contribute','reluctant'],
+ ['allocate','consecutive','ambiguous','substantial','incentive','deteriorate','feasible','mitigate','infrastructure','arbitrary','prevalent','constraint'],
+ ['scrutinise','discrepancy','pervasive','undermine','corroborate','nuance','exacerbate','tentative','converge','paradoxical','inadvertent','resilient'],
+ ['intransigent','ephemeral','recalcitrant','obfuscate','incommensurate','equivocal','circumscribe','disingenuous','perfunctory','vicissitude','inexorable','perspicacious']
+];
+const vfFoils=['trelvish','norpicate','flindorate','snaverish','dremnical','quessivate'];
+const vfWeights=[500,1000,1500,2000,2500,3500];
+const vfLevelFor=n=>n<500?'A1 以下至 A1':n<1500?'A1–A2':n<3000?'A2–B1':n<5000?'B1–B2':n<8000?'B2–C1':n<10500?'C1–C2':'C1–C2（超过本测试区分能力）';
+const vfClamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+function vfVocabEstimate(hits,falseHits){
+ if(!Array.isArray(hits)||hits.length!==6||hits.some(x=>!Number.isInteger(x)||x<0||x>12)||!Number.isInteger(falseHits)||falseHits<0||falseHits>6)throw Error('无效测试数据');
+ const f=falseHits/6;
+ if(f>=.5)return {valid:false,falseHits};
+ const corrected=hits.map(x=>vfClamp((x/12-f)/(1-f),0,1));
+ const mid=Math.round(corrected.reduce((v,p,i)=>v+p*vfWeights[i],0)/100)*100;
+ const spread=Math.max(500,Math.round(mid*.25/100)*100);
+ return {valid:true,mid,low:Math.max(0,mid-spread),high:Math.min(11000,mid+spread),level:vfLevelFor(mid),falseHits,corrected};
+}
+function vfPlanEstimate(profile,targetIndex,vocab,days,minutes,retention,skill){
+ if(!profile||!profile.targets[targetIndex]||!Number.isInteger(vocab)||vocab<0||vocab>30000||!Number.isInteger(days)||days<1||days>730||!Number.isInteger(minutes)||minutes<10||minutes>240||![.5,.65,.8].includes(retention)||![.35,.55,.75,.9].includes(skill))throw Error('请填写有效备考条件：词汇量 0–30000，天数 1–730，每日 10–240 分钟。');
+ const [label,goal,baseHours]=profile.targets[targetIndex],hours=days*minutes/60,wordMinutes=Math.round(minutes*.4),daily=Math.min(60,Math.floor(wordMinutes/3)),gain=Math.round(daily*days*retention),projected=Math.min(30000,vocab+gain),gap=Math.max(0,goal-vocab);
+ const coverage=Math.min(1,projected/goal),practice=Math.min(1,hours*.6/baseHours),readiness=Math.round(100*(.45*coverage+.35*practice+.20*skill));
+ const uncertainty=12+(skill===.35?5:0),low=Math.max(0,readiness-uncertainty),high=Math.min(100,readiness+uncertainty);
+ const tier=readiness>=85?'准备条件较充分':readiness>=65?'有一定准备基础':readiness>=45?'挑战较大':'目前准备不足';
+ return {label,goal,baseHours,hours,wordMinutes,daily,gain,projected,gap,coverage,practice,readiness,low,high,tier,minutes,days,retention};
+}
+const vfExtraKey=()=> 'vf.extras.v1.'+entitlement;
+function vfExtraRead(){if(!entitlement)return {};try{return JSON.parse(localStorage.getItem(vfExtraKey())||'{}')||{}}catch{return {}}}
+function vfExtraWrite(part){if(!entitlement)return false;try{localStorage.setItem(vfExtraKey(),JSON.stringify({...vfExtraRead(),...part}));return true}catch{return false}}
+let vfWordSession=null;
+function vfShuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function vfNewWords(){const groups=vfWordTiers.map(vfShuffle),foils=vfShuffle(vfFoils);return {owner:entitlement,page:0,pages:Array.from({length:3},(_,p)=>vfShuffle([...groups.flatMap((words,t)=>words.slice(p*4,p*4+4).map(word=>({word,t}))),...foils.slice(p*2,p*2+2).map(word=>({word,t:-1}))])),selected:new Set(),visited:new Set(),result:null}}
+function vfWordReport(r){
+ if(!r.valid)return '<section class="extra-result"><h2>这次结果不宜估算</h2><p>勾选了 '+r.falseHits+' 个干扰词。请只选择确实知道常见含义的词，而不是看起来眼熟的词。</p>'+btn('重新检测','vfwordreset','','primary')+'</section>';
+ return '<section class="extra-result"><p class="guide-label">VOCABULARY · 粗略识词估算</p><h2>约 '+r.mid.toLocaleString('en-US')+' 词</h2><p>参考范围 '+r.low.toLocaleString('en-US')+'–'+r.high.toLocaleString('en-US')+' 词 · 词汇层级参考 '+esc(r.level)+'</p><p class="extra-disclaimer">这是自报识词、分层权重外推的示意区间，不是统计置信区间，也未经过标准化词频样本校准。不是精确词汇量，更不能替代综合 CEFR 或考试成绩。</p><div class="extra-bars">'+r.corrected.map((p,i)=>'<div><span>'+levels[i]+' 参考词层</span><progress value="'+Math.round(p*100)+'" max="100"></progress><b>'+Math.round(p*100)+'%</b></div>').join('')+'</div><p>干扰词勾选 '+r.falseHits+' / 6；已按误选率保守修正。认识词义不代表会拼写或在口语写作中正确使用。</p><div class="actions">'+btn('用于备考指导','vfplanfromwords','','primary')+btn('重新检测','vfwordreset')+'</div></section>';
+}
+function vfWordPage(){
+ if(!vfWordSession||vfWordSession.owner!==entitlement)vfWordSession=vfNewWords();
+ const w=vfWordSession;
+ if(w.result)return '<h1>词汇量检测</h1>'+vfWordReport(w.result);
+ const saved=vfExtraRead().vocab;
+ const cards=w.pages[w.page].map(x=>'<label class="word-tile"><input type="checkbox" data-vf-word="'+esc(x.word)+'" '+(w.selected.has(x.word)?'checked':'')+'><span>'+esc(x.word)+'</span></label>').join('');
+ return '<h1>词汇量检测</h1><section class="extra-intro"><p class="guide-label">VOCABULARY CHECK · 三页自测</p><h2>认识多少词？</h2><p>共 72 个参考词和 6 个干扰词，分 3 页。只勾选你确实知道至少一个常见含义的单词；不查词典，不确定就不选。</p>'+(Number.isInteger(saved?.mid)?'<p>上次本机估算：约 '+saved.mid+' 词（仅供参考）。</p>':'')+'</section><section><div class="session-count"><strong>第 '+(w.page+1)+' / 3 页</strong><span id="vfWordCount">已勾选 '+w.selected.size+' 项</span></div><progress max="3" value="'+(w.page+1)+'"></progress><div class="word-grid">'+cards+'</div><p class="extra-disclaimer">没有认识的词也可以继续，不需要为了完成测试而猜选。</p><div class="actions">'+(w.page>0?btn('上一页','vfwordprev'):'')+btn(w.page<2?'确认本页，下一页':'确认并查看结果','vfwordnext','','primary')+btn('重新开始','vfwordreset')+'</div></section>';
+}
+function vfWordAdvance(){
+ const w=vfWordSession;if(!w||w.owner!==entitlement||w.result)return;
+ w.visited.add(w.page);
+ if(w.page<2){w.page++;return}
+ if(w.visited.size!==3)throw Error('请完成全部三页');
+ const hits=vfWordTiers.map(a=>a.filter(x=>w.selected.has(x)).length),falseHits=vfFoils.filter(x=>w.selected.has(x)).length;
+ w.result=vfVocabEstimate(hits,falseHits);
+ if(w.result.valid)vfExtraWrite({vocab:{...w.result,date:Date.now()}});
+}
+function vfPlanPage(){
+ const saved=vfExtraRead(),p=saved.plan||{},profile=vfExamProfiles.find(x=>x.id===p.exam)||vfExamProfiles[1],target=Number.isInteger(p.target)&&profile.targets[p.target]?p.target:0;
+ const options=(rows,selected)=>rows.map(([v,l])=>'<option value="'+esc(String(v))+'" '+(String(v)===String(selected)?'selected':'')+'>'+esc(l)+'</option>').join('');
+ const vocab=Number.isInteger(p.vocab)?p.vocab:Number.isInteger(saved.vocab?.mid)?saved.vocab.mid:2500;
+ return '<h1>备考指导</h1><section class="extra-intro"><p class="guide-label">EXAM PREPARATION · 本地规划</p><h2>把目标拆成每天能完成的任务</h2><p>选择考试、目标和可投入时间，根据你的当前词汇基础生成备考计划与达标情景指数。</p></section><section><form id="vfPlanForm"><div class="extra-form"><label>目标考试<select name="exam" id="vfExam">'+options(vfExamProfiles.map(x=>[x.id,x.name]),profile.id)+'</select></label><label>目标<select name="target" id="vfTarget">'+options(profile.targets.map((x,i)=>[i,x[0]]),target)+'</select></label><label>当前词汇量（估计）<input name="vocab" type="number" min="0" max="30000" step="1" required value="'+vocab+'"></label><label>备考剩余天数<input name="days" type="number" min="1" max="730" step="1" required value="'+(p.days||90)+'"></label><label>每天可学习时间（分钟）<select name="minutes">'+options([10,15,20,30,45,60,90,120,180,240].map(n=>[n,n+' 分钟']),p.minutes||60)+'</select></label><label>预计复习与记忆保留率<select name="retention">'+options([[.5,'偏保守 · 50%'],[.65,'一般 · 65%'],[.8,'规律复习 · 80%']],p.retention||.65)+'</select></label><label>其他能力基础（自评）<select name="skill">'+options([[.35,'基础薄弱 / 尚未测试'],[.55,'有一定基础'],[.75,'接近目标'],[.9,'近期模考已接近或达到目标']],p.skill||.35)+'</select></label></div><p>不知道词汇量？'+btn('先做三页词汇检测','tab','词汇量检测')+'</p><p class="extra-disclaimer">考试目标词汇数、训练小时数均为 VocabFlow 内部规划假设，不是官方考试要求。词汇量和时间不足以推算真实通过率；下方百分数表示自定义备考准备度，不代表录取、及格或达分的概率。</p><button class="primary" type="submit">生成备考方案与达标指数</button></form><div id="vfPlanOutput" aria-live="polite"></div></section>';
+}
+function vfPlanReport(profile,r){
+ const other=r.minutes-r.wordMinutes,review=Math.round(r.wordMinutes*.45),newTime=r.wordMinutes-review;
+ const split=profile.id==='ielts'||profile.id==='toefl'?'听读输入与口语、写作输出交替':profile.id==='gaokao'||profile.id==='middle'?'阅读、语法、写作及听力（按当地考纲）':'听读训练、语法与写作交替';
+ return '<div class="extra-result"><p class="guide-label">'+esc(profile.name)+' · '+esc(r.label)+'</p><h2>达标准备度 '+r.readiness+' / 100</h2><progress value="'+r.readiness+'" max="100"></progress><p><strong>'+r.tier+'</strong> · 情景指数区间 '+r.low+'–'+r.high+' / 100</p><p class="extra-disclaimer">这不是“成功概率”。区间只是对输入不确定性的规则化示意（非统计区间），没有真实考生追踪数据支持。建议通过正式模考校准后再调整计划。</p><div class="extra-metrics"><div><small>总计划时间</small><b>'+Math.round(r.hours)+' 小时</b></div><div><small>词汇规划目标</small><b>'+r.goal+' 词</b></div><div><small>情景词汇增量</small><b>约 '+r.gain+' 词</b></div><div><small>预计缺口</small><b>'+Math.max(0,r.goal-r.projected)+' 词</b></div></div><h3>每日安排</h3><p>词汇 '+r.wordMinutes+' 分钟（新词与例句 '+newTime+' 分钟，旧词复习 '+review+' 分钟）；其他技能 '+other+' 分钟，'+split+'。新词目标上限约 '+r.daily+' 个/天，根据复习正确率适当下调。</p><h3>阶段路线</h3><ol><li>前约 20% 的时间：做基础诊断、建立词汇复习习惯。</li><li>中间约 60%：按薄弱项训练，逐周复盘错误；每周安排一次阶段测验。</li><li>最后约 20%：限时真题或合法模拟题，检查目标达成情况，保留休息时间。</li></ol><p>当前估算还需要补充约 '+r.gap+' 词；其他技能训练参考覆盖 '+Math.round(r.practice*100)+'%。如果时间不足，调整目标或延长周期，不建议单纯增加每天学习负担。</p><details><summary>估算公式与假设</summary><p>每日词汇用时约 40%，每 3 分钟安排 1 个词（最多 60），乘自选保留率与天数估计增量。准备度=45%×预计词汇目标覆盖率+35%×其他技能训练时间覆盖率+20%×其他能力自评，三项均限制在 0–1。技能参考小时数为 '+r.baseHours+' 小时。重复词汇、实际记忆和听说读写水平可能改变结果。</p></details></div>';
+}
+document.addEventListener('change',e=>{
+ if(!entitlement)return;
+ if(e.target.id==='vfExam'){const p=vfExamProfiles.find(x=>x.id===e.target.value),t=document.querySelector('#vfTarget');if(p&&t)t.innerHTML=p.targets.map((x,i)=>'<option value="'+i+'">'+esc(x[0])+'</option>').join('');const out=document.querySelector('#vfPlanOutput');if(out)out.innerHTML=''}
+ if(e.target.matches('[data-vf-word]')&&vfWordSession?.owner===entitlement){const w=e.target.dataset.vfWord;if(e.target.checked)vfWordSession.selected.add(w);else vfWordSession.selected.delete(w);const c=document.querySelector('#vfWordCount');if(c)c.textContent='已勾选 '+vfWordSession.selected.size+' 项'}
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='vfPlanForm')return;e.preventDefault();if(!entitlement)return;
+ const f=new FormData(e.target),p={exam:String(f.get('exam')),target:Number(f.get('target')),vocab:Number(f.get('vocab')),days:Number(f.get('days')),minutes:Number(f.get('minutes')),retention:Number(f.get('retention')),skill:Number(f.get('skill'))},out=document.querySelector('#vfPlanOutput');
+ try{const profile=vfExamProfiles.find(x=>x.id===p.exam),r=vfPlanEstimate(profile,p.target,p.vocab,p.days,p.minutes,p.retention,p.skill);const saved=vfExtraWrite({plan:p});out.innerHTML=vfPlanReport(profile,r)+(saved?'':'<p>本机无法保存设置，但本次结果仍可查看。</p>');out.scrollIntoView({block:'start'})}catch(err){out.textContent=err.message}
+});
+
 function render(){
  if(!entitlement){lockView();return}
- const pages=['测评中心','诊断报告','错题本','历史记录','题库与规则','授权与换机','服务评价','使用帮助'];
- app.innerHTML=tab===pages[0]?home():tab===pages[1]?report():tab===pages[2]?mistakes():tab===pages[3]?'<h1>历史记录</h1>'+historyView(reports().at(-1)):tab===pages[4]?stats():tab===pages[5]?licensePage():tab===pages[6]?feedbackPage():helpPage();
+ const pages=['测评中心','诊断报告','错题本','历史记录','题库与规则','授权与换机','服务评价','使用帮助','备考指导','词汇量检测'];
+ app.innerHTML=tab===pages[0]?home():tab===pages[1]?report():tab===pages[2]?mistakes():tab===pages[3]?'<h1>历史记录</h1>'+historyView(reports().at(-1)):tab===pages[4]?stats():tab===pages[5]?licensePage():tab===pages[6]?feedbackPage():tab===pages[7]?helpPage():tab===pages[8]?vfPlanPage():vfWordPage();
  document.querySelector('#nav').innerHTML=pages.map(n=>btn(n,'tab',n,n===tab?'active':'')).join('');
 }
 document.addEventListener('click',async e=>{
@@ -525,10 +620,13 @@ document.addEventListener('click',async e=>{
  if(cmd==='copydevice'){const f=document.querySelector('#deviceCode');if(!/^VFD-[0-9a-f]{64}$/.test(f.value))return;try{await navigator.clipboard.writeText(f.value);document.querySelector('#licenseStatus').textContent='已复制设备识别码'}catch{f.focus();f.select();document.querySelector('#licenseStatus').textContent='请长按复制设备识别码'}return}
  if(cmd==='activate'){if(authBusy)return;authBusy=true;el.disabled=true;try{await unlock(document.querySelector('#token').value)}catch(err){lockView(err.message)}finally{authBusy=false}return}
  if(!entitlement)return;
+ if(cmd==='vfwordreset'){if(vfWordSession&&!vfWordSession.result&&vfWordSession.selected.size&&!confirm('重新开始会清除本次勾选，确定吗？'))return;vfWordSession=vfNewWords();render();scrollTo(0,0);return}
+ if(cmd==='vfwordprev'||cmd==='vfwordnext'){try{if(cmd==='vfwordprev')vfWordSession.page=Math.max(0,vfWordSession.page-1);else vfWordAdvance();render();scrollTo(0,0)}catch(err){alert(err.message)}return}
+ if(cmd==='vfplanfromwords'){const r=vfWordSession?.result;if(r?.valid){const saved=vfExtraRead().plan||{};vfExtraWrite({plan:{...saved,vocab:r.mid}})}tab='备考指导';render();scrollTo(0,0);return}
  if(cmd==='copylicense'){try{await navigator.clipboard.writeText(entitlement);alert('授权 ID 已复制')}catch{const field=document.createElement('textarea');field.value=entitlement;field.readOnly=true;el.after(field);field.focus();field.select();field.setSelectionRange(0,field.value.length)}return}
  if(cmd==='copyfeedback'||cmd==='sharefeedback'){await sendFeedback(cmd);return}
  if(cmd==='backup'){backup();return}
- if(cmd==='logout'){localStorage.removeItem(tokenKey);entitlement=null;db={sessions:[]};viewId=null;tab='测评中心';lockView();return}
+ if(cmd==='logout'){vfWordSession=null;localStorage.removeItem(tokenKey);entitlement=null;db={sessions:[]};viewId=null;tab='测评中心';lockView();return}
  if(cmd==='tab')tab=value;
  if(cmd==='start')launch(value);
  if(cmd==='answer'&&s){const [id,c]=value.split(':'),q=choose(s,all());if(!q||q.id!==id)return;

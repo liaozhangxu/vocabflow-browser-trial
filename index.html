@@ -173,6 +173,8 @@ async function verifyToken(input){
  if(!globalThis.crypto?.subtle)throw Error('请用 Safari、Chrome 或 Edge 打开 HTTPS 试用网址；电脑也可直接打开离线 HTML。');
  const [version,id,sig,...rest]=input.trim().split('.');
  if(rest.length||version!=='VF1'||!uuidPattern.test(id)||!/^[-_A-Za-z0-9]{86}$/.test(sig))throw Error('授权码格式有误，请完整复制订单里的授权码。');
+ // Revoke the original shared acceptance-test authorization only.
+ if(id==='c289837c-bc93-4267-abe2-d7009cfb9c64')throw Error('此旧验收码已停用，请联系卖家获取新授权。');
  const bytes=Uint8Array.from(atob(sig.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0));
  const canonical=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
  const pub=await crypto.subtle.importKey('jwk',issuerPublic,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);

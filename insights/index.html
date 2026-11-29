@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>VocabFlow · 只读看板</title>
+<style>*{box-sizing:border-box}body{max-width:700px;margin:auto;padding:24px 18px;background:#f4f5ef;color:#173d34;font:16px/1.6 system-ui,sans-serif}header{font:600 21px Georgia,serif}h1{font-size:30px;margin:18px 0}h2{font-size:19px;margin:0 0 10px}section{background:white;border:1px solid #d7e2d7;border-radius:12px;padding:18px;margin:14px 0}p{font-size:14px;color:#435952}th,td{padding:8px 4px;text-align:left;border-bottom:1px solid #dfe6df}table{width:100%;border-collapse:collapse}button{background:#185747;color:white;border:0;border-radius:7px;padding:10px 18px;font:inherit}small{color:#465d52}li{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<header>VocabFlow Diagnostic Pro</header><h1>只读数据看板</h1><button id="refresh">刷新数据</button> <small id="state" aria-live="polite"></small>
+<section><h2>学习登录</h2><table><thead><tr><th>北京时间</th><th>人数¹</th><th>人次</th></tr></thead><tbody id="periods"></tbody></table><p id="source"></p><small>¹ 按授权去重。刷新后重新进入学习页计一次。</small></section>
+<section><h2>用户评价</h2><p id="reviewStatus"></p><ul id="reviews"></ul></section>
+<section><h2>已发布题库</h2><strong id="bank"></strong><p id="modules"></p></section>
+<script>
+async function refresh(){
+ const b=document.querySelector('#refresh');b.disabled=true;state.textContent='读取中…';
+ try{
+ const r=await fetch('./data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();
+ periods.replaceChildren();['今日','本月','累计'].forEach((label,i)=>{const row=periods.insertRow();for(const v of [label,d.periods?.[i]?.people??'—',d.periods?.[i]?.visits??'—'])row.insertCell().textContent=v;});
+ source.textContent=d.asOf?'数据截至 '+d.asOf+'（北京时间）':'尚未接入买家登录记录。';
+ reviews.replaceChildren();for(const body of d.publicReviews){const li=document.createElement('li');li.textContent=body;reviews.append(li);}
+ reviewStatus.textContent=d.publicReviews.length?'以下评价已获准公开。':'暂无获准公开的评价。';
+ bank.textContent=d.counts.reduce((a,b)=>a+b,0)+' 题';modules.textContent=['语法','词汇','同义替换','阅读'].map((x,i)=>x+' '+d.counts[i]).join(' · ');state.textContent='已读取发布数据';
+ }catch{state.textContent='读取失败，请联网重试。';}finally{b.disabled=false;}
+}document.querySelector('#refresh').onclick=refresh;refresh();
+</script></html>

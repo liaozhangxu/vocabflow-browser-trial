@@ -329,9 +329,67 @@ function lockView(message=''){
  status.textContent=message;
  VFDevice.code().then(x=>{if(field.isConnected)field.value=x}).catch(e=>{if(field.isConnected){field.value='';status.textContent=e.message}});
 }
+const vfLedger=(()=>{
+ const root=new URL('./license-status/',location.href);
+ const order=0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+ async function key(token){
+  const parts=token.split('.');
+  const raw=Uint8Array.from(atob(parts.pop().replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const hex=Array.from(raw,b=>b.toString(16).padStart(2,'0')).join('');
+  const s=BigInt('0x'+hex.slice(64));
+  const normalized=parts.join('.')+'.'+hex.slice(0,64)+(s<order-s?s:order-s).toString(16).padStart(64,'0');
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalized));
+  return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+ }
+ async function load(path){
+  const url=new URL(path,root);url.searchParams.set('read',Date.now());
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),4200);
+  try{
+   const r=await fetch(url,{cache:'no-store',referrerPolicy:'no-referrer',signal:ctl.signal});
+   if(r.status===404)return null;
+   if(!r.ok)throw Error();
+   return await r.json();
+  }finally{clearTimeout(timer);}
+ }
+ async function read(token,strict=false){
+  const fingerprint=await key(token),cache='vf.license.ledger.'+fingerprint;
+  let version=Number(localStorage.getItem(cache))||0,last=null;
+  try{
+   if(!navigator.onLine)throw Error();
+   if(strict && (await load('service.json'))?.schema!==1)throw Error();
+   for(let n=0;;n++){
+    if(n>100)throw Error();
+    const next=version+1,row=await load(fingerprint+'/'+next+'.json');
+    if(row===null)break;
+    if(row.version!==next || row.status!==(next%2?'revoked':'restored') || !Number.isFinite(Date.parse(row.at)))throw Error();
+    version=Math.max(next,Number(localStorage.getItem(cache))||0);localStorage.setItem(cache,String(version));last=row;
+   }
+   if(strict && version&&!last)last=await load(fingerprint+'/'+version+'.json');
+  }catch{if(strict)throw Error('未能核对线上状态，请联网重试。');}
+  version=Math.max(version,Number(localStorage.getItem(cache))||0);
+  return {fingerprint,version,revoked:version%2===1,last};
+ }
+ return {read};
+})();
+
+const expiredNotice='该验收码已失效，请联系卖家';
+async function refreshLicense(){
+ const code=localStorage.getItem(tokenKey);if(!code)return;
+ if(!entitlement){try{await unlock(code);}catch(e){if(localStorage.getItem(tokenKey)===code)lockView(e.message);}return;}
+ const state=await vfLedger.read(code);
+ if(localStorage.getItem(tokenKey)===code && state.revoked){entitlement=null;vfWordSession=null;lockView(expiredNotice);}
+}
+window.addEventListener('online',()=>refreshLicense().catch(()=>{}));
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshLicense().catch(()=>{});});
 async function unlock(code){
  if(code.trim().startsWith('VF1.'))throw Error('旧 VF1 验收码已停用，请获取新的设备专属授权。');
- const id=await VFDevice.verify(code.trim());
+ code=code.trim();
+ const id=await VFDevice.verify(code);
+ if((await vfLedger.read(code)).revoked){
+  const prior=localStorage.getItem(tokenKey);
+  if(!prior||code===prior){localStorage.setItem(tokenKey,code);entitlement=null;vfWordSession=null;}
+  throw Error(expiredNotice);
+ }
  const stored=localStorage.getItem('vocabflow.sessions.v1.'+id);
  const records=stored?JSON.parse(stored):{sessions:[]};
  localStorage.setItem(tokenKey,code.trim());

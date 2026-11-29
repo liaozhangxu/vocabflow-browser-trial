@@ -174,7 +174,20 @@ html,body{max-width:100%;overflow-x:clip}#app,main,.section-head,.vf-start-contr
   .vf-start-control {grid-template-columns:minmax(0,1fr)}
   .mode-cards article {padding:14px}
 }
-.vf-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:8px}.vf-map span{padding:8px;background:#edf0ec;border-radius:6px}.vf-map .lit{background:#185747;color:white}.exam-focus header,.exam-focus footer,.exam-focus .deviceNote,.exam-focus #vfFaqButton{display:none}dialog img{display:block;max-height:66vh;object-fit:contain}</style><header><strong>VocabFlow <small>英语研习室</small></strong><button class="noPrint" id="checkUpdate" type="button">监测新版本</button><nav id="nav"></nav></header><div class="deviceNote noPrint" id="updateInfo" role="status" hidden></div><aside id="mark"></aside><main id="app"><p>若此处始终只有文字，请在 Safari、Chrome 或 Edge 中打开试用网址。文档预览器无法启动交互测评。</p></main><aside class="deviceNote noPrint"><span id="offlineState" role="status"></span><details class="install-guide" id="desktopGuide"><summary>添加 VocabFlow 到桌面 · 苹果 / 安卓 / Windows</summary><div class="install-hero"><img src="./icon.svg" alt="VocabFlow 深绿色书本与金色成长曲线图标" width="72" height="72"><div><strong>VocabFlow</strong><p>像应用一样，从桌面一键打开。</p></div></div><p>这是网页应用（PWA），无需安装 APK、EXE 或从应用商店下载。建议在激活之前先选定长期使用的桌面入口。</p><details><summary>iPhone / iPad · Safari</summary><ol><li>用 Safari 联网打开本学习网站。</li><li>打开分享菜单（方框向上箭头，部分版本先点更多）。</li><li>选择“添加到主屏幕”，如有“作为网页 App 打开”选项，将其开启。</li><li>确认名称 VocabFlow，点“添加”，返回主屏幕打开图标。</li></ol><p>菜单名称随 iOS 版本变化。若未找到，向下滑动分享菜单或查看更多选项。</p></details><details><summary>安卓 · Chrome 或兼容系统浏览器</summary><ol><li>用 Chrome 或支持网页应用的系统浏览器联网打开学习网站。</li><li>点击右上角“⋮”或浏览器菜单。</li><li>选择“安装应用”或“添加到主屏幕”，按提示确认。</li><li>返回桌面或应用列表，从 VocabFlow 图标进入。</li></ol><p>不同品牌系统浏览器的选项、离线能力及图标展示可能不同；若仅支持网址快捷方式，可添加快捷方式，但不保证独立应用模式和离线功能。</p></details><details><summary>Windows · Microsoft Edge / Chrome</summary><ol><li>用 Edge 或 Chrome 联网访问学习网站。</li><li>Edge：地址栏若有安装图标，点它；或“…” → 更多工具 → 应用 → 将此站点安装为应用（菜单名称可能不同）。Chrome：地址栏安装图标，或“⋮” → 投放、保存和分享 → 安装网页应用。</li><li>Edge 可在 edge://apps 中管理已安装应用并创建桌面快捷方式；Chrome 可在 chrome://apps 中找到应用，右键创建快捷方式。</li><li>打开桌面图标，继续激活或学习。</li></ol><p>若浏览器版本未提供安装功能，仍可用普通网址或创建网站快捷方式。</p></details><p class="guide-tip">安装后先从桌面入口联网打开，确认设备码。若与之前激活的浏览器不同，需联系卖家补发；先备份旧学习记录，不要删除旧浏览器数据。确认“此浏览器已准备好离线使用”并实际断网重开成功后，才可依赖离线模式。已有桌面图标可能需要系统更新缓存后才显示新图标。</p><p class="install-source">安装方法参考 Apple、Google Chrome、Microsoft Edge 官方帮助；具体菜单以设备为准。</p></details></aside><footer>原创英语理解能力诊断及学习辅助工具。采用 CEFR 参考框架，18 个内部阶段由 VocabFlow 自定义。本产品不提供官方语言等级认证，不能替代雅思、四六级或其他正式考试。国内学习阶段仅供学习与选题参考，不作成绩换算。</footer><script>
+.vf-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:8px}.vf-map span{padding:8px;background:#edf0ec;border-radius:6px}.vf-map .lit{background:#185747;color:white}.exam-focus header,.exam-focus footer,.exam-focus .deviceNote,.exam-focus #vfFaqButton{display:none}dialog img{display:block;max-height:66vh;object-fit:contain}
+html[data-size=small] body{font-size:14px}
+html[data-size=large] body{font-size:19px}
+html[data-size=large] .choices button,html[data-size=large] .passage,html[data-size=large] p{font-size:19px;line-height:1.75}
+html[data-theme=dark]{color-scheme:dark;--surface:#14221d;--ink:#e5eee6;--muted:#bccbbf;--line:#4e6557;--pine:#c5e6c9}
+html[data-theme=dark] body,html[data-theme=dark] header,html[data-theme=dark] section,html[data-theme=dark] article,html[data-theme=dark] details,html[data-theme=dark] dialog,html[data-theme=dark] input,html[data-theme=dark] textarea,html[data-theme=dark] select,html[data-theme=dark] .choices button{background:#1d3026!important;color:#e5eee6!important;border-color:#526659}
+html[data-theme=dark] p,html[data-theme=dark] small,html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] header strong,html[data-theme=dark] summary,html[data-theme=dark] nav button{color:#e0eee2}
+html[data-theme=dark] .vf-map span,html[data-theme=dark] th{background:#294236}
+#featurePreview{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));z-index:890;min-height:44px;font-size:13px;padding:8px;border-radius:10px;background:#185747;color:white}
+.feature-preview{width:min(700px,92vw);max-height:80vh;overflow:auto;box-sizing:border-box;padding:20px;border-radius:14px}
+.browser-banner{padding:8px 16px;background:#fff3cc;color:#273c2e;display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap}
+.exam-focus #featurePreview{display:none}
+@media print{#featurePreview{display:none!important}}
+</style><header><strong>VocabFlow <small>英语研习室</small></strong><button class="noPrint" id="checkUpdate" type="button">监测新版本</button><nav id="nav"></nav></header><div class="deviceNote noPrint" id="updateInfo" role="status" hidden></div><aside id="mark"></aside><main id="app"><p>若此处始终只有文字，请在 Safari、Chrome 或 Edge 中打开试用网址。文档预览器无法启动交互测评。</p></main><aside class="deviceNote noPrint"><span id="offlineState" role="status"></span><details class="install-guide" id="desktopGuide"><summary>添加 VocabFlow 到桌面 · 苹果 / 安卓 / Windows</summary><div class="install-hero"><img src="./icon.svg" alt="VocabFlow 深绿色书本与金色成长曲线图标" width="72" height="72"><div><strong>VocabFlow</strong><p>像应用一样，从桌面一键打开。</p></div></div><p>这是网页应用（PWA），无需安装 APK、EXE 或从应用商店下载。建议在激活之前先选定长期使用的桌面入口。</p><details><summary>iPhone / iPad · Safari</summary><ol><li>用 Safari 联网打开本学习网站。</li><li>打开分享菜单（方框向上箭头，部分版本先点更多）。</li><li>选择“添加到主屏幕”，如有“作为网页 App 打开”选项，将其开启。</li><li>确认名称 VocabFlow，点“添加”，返回主屏幕打开图标。</li></ol><p>菜单名称随 iOS 版本变化。若未找到，向下滑动分享菜单或查看更多选项。</p></details><details><summary>安卓 · Chrome 或兼容系统浏览器</summary><ol><li>用 Chrome 或支持网页应用的系统浏览器联网打开学习网站。</li><li>点击右上角“⋮”或浏览器菜单。</li><li>选择“安装应用”或“添加到主屏幕”，按提示确认。</li><li>返回桌面或应用列表，从 VocabFlow 图标进入。</li></ol><p>不同品牌系统浏览器的选项、离线能力及图标展示可能不同；若仅支持网址快捷方式，可添加快捷方式，但不保证独立应用模式和离线功能。</p></details><details><summary>Windows · Microsoft Edge / Chrome</summary><ol><li>用 Edge 或 Chrome 联网访问学习网站。</li><li>Edge：地址栏若有安装图标，点它；或“…” → 更多工具 → 应用 → 将此站点安装为应用（菜单名称可能不同）。Chrome：地址栏安装图标，或“⋮” → 投放、保存和分享 → 安装网页应用。</li><li>Edge 可在 edge://apps 中管理已安装应用并创建桌面快捷方式；Chrome 可在 chrome://apps 中找到应用，右键创建快捷方式。</li><li>打开桌面图标，继续激活或学习。</li></ol><p>若浏览器版本未提供安装功能，仍可用普通网址或创建网站快捷方式。</p></details><p class="guide-tip">安装后先从桌面入口联网打开，确认设备码。若与之前激活的浏览器不同，需联系卖家补发；先备份旧学习记录，不要删除旧浏览器数据。确认“此浏览器已准备好离线使用”并实际断网重开成功后，才可依赖离线模式。已有桌面图标可能需要系统更新缓存后才显示新图标。</p><p class="install-source">安装方法参考 Apple、Google Chrome、Microsoft Edge 官方帮助；具体菜单以设备为准。</p></details></aside><footer>原创英语理解能力诊断及学习辅助工具。采用 CEFR 参考框架，18 个内部阶段由 VocabFlow 自定义。本产品不提供官方语言等级认证，不能替代雅思、四六级或其他正式考试。国内学习阶段仅供学习与选题参考，不作成绩换算。</footer><script>
 // Public verification key only. Private key remains with issuer.
 window.VF_DEVICE_ISSUER=Object.freeze({"kty":"EC","crv":"P-256","x":"kSh_jgsxc3zfYD1OqESliswfFfjbUe4Xtp-GG-qukbM","y":"KuPe1lmyTSVoDIHPjh75BxdwF_vXQQe-EUKNrFpS8f4"});
 
@@ -433,7 +446,7 @@ async function unlock(code){
  const stored=localStorage.getItem('vocabflow.sessions.v1.'+id);
  const records=stored?JSON.parse(stored):{sessions:[]};
  localStorage.setItem(tokenKey,code.trim());
- lastSaved=stored;db=records;entitlement=id;document.querySelector('#mark').textContent='VocabFlow · 本浏览器授权 '+id;const mark=document.querySelector('#mark');const tip=document.createElement('span');tip.className='vf-browser-tip';tip.textContent='温馨提示：更换浏览器（即使是同一台手机）可能需要重新激活，请联系原卖家获取新的验收码。';mark.appendChild(tip);
+ lastSaved=stored;db=records;entitlement=id;applyDisplay();document.querySelector('#mark').textContent='VocabFlow · 本浏览器授权 '+id;const mark=document.querySelector('#mark');const tip=document.createElement('span');tip.className='vf-browser-tip';tip.textContent='温馨提示：更换浏览器（即使是同一台手机）可能需要重新激活，请联系原卖家获取新的验收码。';mark.appendChild(tip);
  render();
 }
 function takeActivationLink(){
@@ -457,7 +470,8 @@ async function boot(){
 }
 window.addEventListener('hashchange',()=>{activateFromLink()});
 function backup(){
- const blob=new Blob([JSON.stringify({format:'VocabFlow/1',license:entitlement,sessions:db.sessions})],{type:'application/json'});
+ setPreference({lastBackup:Date.now(),dismissed:false});
+ const blob=new Blob([JSON.stringify({format:'VocabFlow/1',license:entitlement,sessions:db.sessions,preferences:preferences(),extras:vfExtraRead()})],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='VocabFlow-学习记录-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
@@ -483,14 +497,16 @@ function validateBackup(raw){
  });
  return {id:s.id,mode:s.mode,start:s.start,rule,target,rows,ids,end:s.end??null};
  });
- return {sessions};
+ const preferences=raw.preferences&&typeof raw.preferences==='object'?raw.preferences:{};
+ const extras=raw.extras&&typeof raw.extras==='object'&&!Array.isArray(raw.extras)?raw.extras:{};
+ return {sessions,preferences,extras};
 }
 async function restore(file){
  try{
  if(!file||file.size>16*1024*1024)throw Error('请选择 16 MB 以内的 JSON 学习备份。');
  const data=validateBackup(JSON.parse(await file.text()));
  if(db.sessions.length&&!confirm('用备份中的 '+data.sessions.length+' 次记录替换本机学习记录？可先取消并导出本机备份。'))return;
- const serialized=JSON.stringify(data);localStorage.setItem(key+'.'+entitlement,serialized);lastSaved=serialized;db=data;tab='测评中心';viewId=null;render();alert('学习记录已恢复。');
+ const serialized=JSON.stringify(data);localStorage.setItem(key+'.'+entitlement,serialized);lastSaved=serialized;db=data;vfExtraWrite(data.extras||{});applyDisplay();tab='测评中心';viewId=null;render();alert('学习记录已恢复。');
  }catch(e){alert(e.message)}
 }
 function licensePage(){
@@ -572,7 +588,7 @@ function examTick(){
 }
 setInterval(examTick,1000);document.addEventListener('visibilitychange',examTick);
 
-function home(){
+function homeContent(){
  const s=active();
  if(s)return quiz(s);
  const remaining=bank.length-new Set(all().map(r=>r.id)).size;
@@ -815,7 +831,7 @@ document.addEventListener('submit',e=>{
 function render(){
  const version=++renderVersion;
  if(!entitlement){lockView();return}
- const pages=[['测评中心',home],['我的成长',growth],['模考',()=>{const s=active();return s?.mode==='模考'?quiz(s):examIntro()+(db.sessions.filter(x=>x.mode==='模考'&&x.end).slice(-1).map(examReport).join(''));}],['备考指导',vfPlanPage],['词汇量检测',vfWordPage],['诊断报告',()=>report()+reportExtras()],['最近做题',vfRecent],['错题本',mistakes],['历史记录',()=>'<h1>历史记录</h1>'+historyView(reports().at(-1))],['题库与规则',stats],['授权与换机',licensePage],['使用帮助',helpPage],['服务评价',feedbackPage]];
+ const pages=vfFeaturePages;
  document.body.classList.toggle("exam-focus",active()?.mode==="模考"&&["模考","测评中心"].includes(tab));
  const current=pages.find(([name])=>name===tab)||pages[0];tab=current[0];try{app.innerHTML=current[1]();}catch(e){
   if(!(e instanceof MissingShard))throw e;
@@ -872,5 +888,51 @@ document.addEventListener('change',e=>{if(e.target.id==='restore'&&entitlement)r
 document.body.insertAdjacentHTML('beforeend',"<button id=\"vfFaqButton\" type=\"button\" aria-label=\"常见问题\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"29\" height=\"29\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.1A8.5 8.5 0 1 1 20.5 11.5Z\"/></svg></button><dialog id=\"vfFaqDialog\" aria-labelledby=\"vfFaqTitle\"><div class=\"vf-faq-head\"><div><small>VOCABFLOW · HELP CENTER</small><h2 id=\"vfFaqTitle\">常见问题</h2></div><button type=\"button\" id=\"vfFaqClose\" aria-label=\"关闭\">×</button></div><div class=\"vf-faq-content\"><p>本地帮助中心 · 无需联网</p><details><summary>同一台手机可以换浏览器吗？</summary><p>授权绑定浏览器身份而非手机硬件。Safari 换 Chrome、微信内置浏览器换 Safari，通常需要重新授权。关闭后重新打开同一浏览器通常不需要。添加到桌面也可能产生新身份。建议先添加桌面，再从桌面打开获取设备码。</p></details><details><summary>桌面端如何更新？</summary><p>联网打开原桌面入口，系统自动监测新版，下载完成后自动刷新；也可手动点击监测新版本。正常更新无需重新安装或购买，应保留本地授权及记录。不要清除网站数据。各平台自动更新兼容性仍需实际验证。</p></details><details><summary>如何激活？</summary><p>在长期使用的入口复制 VFD- 设备码，发给原卖家，收到 VFD1. 授权码后在同一入口粘贴验证。</p></details><details><summary>怎样安装到桌面？</summary><p>苹果 Safari：分享 → 添加到主屏幕。安卓 Chrome：菜单 → 安装应用或添加到主屏幕。Windows Edge / Chrome：浏览器菜单或地址栏 → 安装网页应用。菜单因版本而异。</p></details><details><summary>换手机或浏览器怎么办？</summary><p>先导出旧学习 JSON 备份并记录原授权 ID，再把新设备码及原授权 ID 发给卖家申请补发。使用同一授权 ID 恢复旧记录。新增备考设置及词汇检测数据暂不包含在原备份中。</p></details><details><summary>可以断网学习吗？</summary><p>首次联网加载、激活并确认离线副本准备完成后，实际断网重开测试。微信内置浏览器不保证支持离线。</p></details><details><summary>授权失败怎么办？</summary><p>核对授权码完整性和设备身份，检查更新。仍失败请通过原购买平台联系卖家。</p></details><details><summary>词汇量和备考指数准确吗？</summary><p>词汇量为分层自报识词估算，备考指数是内部规则计算，不是官方等级或真实考试成功概率。</p></details><details><summary>如何保护学习记录？</summary><p>定期导出学习备份，不要使用无痕模式或清除网站数据。正常更新无需清除数据。</p></details><p>仍有疑问？请联系原购买平台卖家。本窗口不是实时在线客服。</p></div></dialog>");
 const faqButton=document.querySelector('#vfFaqButton'),faqDialog=document.querySelector('#vfFaqDialog');faqButton.addEventListener('click',()=>{if(faqDialog.open){faqDialog.close();return}faqDialog.showModal();faqButton.setAttribute('aria-expanded','true')});document.querySelector('#vfFaqClose').addEventListener('click',()=>faqDialog.close());faqDialog.addEventListener('close',()=>{faqButton.setAttribute('aria-expanded','false');faqButton.focus()});faqDialog.addEventListener('click',e=>{if(e.target===faqDialog){const r=faqDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)faqDialog.close()}});
 window.vfUpdateBusy=()=>!!active()||!!(tab==='词汇量检测'&&vfWordSession&&!vfWordSession.result&&vfWordSession.selected.size)||!!document.querySelector('#vfPlanForm:focus-within')||authBusy;
+const vfFeaturePages=[['测评中心',home],['我的成长',growth],['模考',()=>{const s=active();return s?.mode==='模考'?quiz(s):examIntro()+(db.sessions.filter(x=>x.mode==='模考'&&x.end).slice(-1).map(examReport).join(''));}],['备考指导',vfPlanPage],['词汇量检测',vfWordPage],['诊断报告',()=>report()+reportExtras()],['最近做题',vfRecent],['错题本',mistakes],['历史记录',()=>'<h1>历史记录</h1>'+historyView(reports().at(-1))],['题库与规则',stats],['授权与换机',licensePage],['设置',settings],['使用帮助',helpPage],['服务评价',feedbackPage]];
+function preferences(){
+ const p=db.preferences||{};
+ return {size:['small','normal','large'].includes(p.size)?p.size:'normal',dark:p.dark===true,guide:p.guide===true,remind:p.remind!==false,lastBackup:Number.isSafeInteger(p.lastBackup)?p.lastBackup:0,dismissed:p.dismissed===true};
+}
+function setPreference(part){db.preferences={...preferences(),...part};save();applyDisplay();}
+function applyDisplay(){
+ const p=preferences();document.documentElement.dataset.size=p.size;
+ document.documentElement.dataset.theme=p.dark?'dark':'light';
+}
+function settings(){
+ const p=preferences();
+ return '<h1>设置</h1>'+section('显示','<label>字号 <select id="fontSize">'+[['small','小字号'],['normal','标准'],['large','大字号']].map(([v,t])=>'<option value="'+v+'" '+(p.size===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label><p><label><input id="darkMode" type="checkbox" '+(p.dark?'checked':'')+'> 深色模式</label></p>')+section('学习备份','<p>上次发起备份：'+(p.lastBackup?new Date(p.lastBackup).toLocaleString():'尚未备份')+'。请确认文件已保存。</p><label><input id="backupReminder" type="checkbox" '+(p.remind?'checked':'')+'> 超过 7 天提醒备份</label><p>备份包含答题、错题、成长、模考进度、显示设置及备考和词汇检测数据。</p>'+btn('导出学习记录','backup'))+btn('重新查看新手引导','showGuide');
+}
+function onboarding(){
+ return section('开始使用','<ol><li>先备份：在“授权与换机”导出学习记录，保存到文件。</li><li>离线学习：联网打开并加载需要的题目，缓存完成后可离线使用。</li><li>换机：在新浏览器完成授权，再导入原 JSON 备份。</li></ol>'+btn('查看常见问题','openExistingFaq')+' '+btn('我知道了','closeGuide'));
+}
+function homeNotices(){
+ const p=preferences(),old=db.sessions.length?Math.min(...db.sessions.map(x=>x.id)):Date.now();
+ return (!p.guide?onboarding():'')+(p.remind&&!p.dismissed&&Date.now()-(p.lastBackup||old)>7*86400000?section('备份提醒','距上次备份已有一段时间，建议保存学习记录。'+btn('现在备份','backup')+btn('关闭本次提醒','dismissBackup')):'');
+}
+document.addEventListener('change',e=>{
+ if(!entitlement)return;
+ if(e.target.id==='fontSize')setPreference({size:e.target.value});
+ if(e.target.id==='darkMode')setPreference({dark:e.target.checked});
+ if(e.target.id==='backupReminder')setPreference({remind:e.target.checked,dismissed:false});
+});
+document.addEventListener('click',e=>{
+ const id=e.target.closest('[data-cmd]')?.dataset.cmd;
+ if(id==='openExistingFaq')document.querySelector('#vfFaqButton').click();
+ if(!entitlement)return;
+ if(id==='closeGuide'){setPreference({guide:true});render();}
+ if(id==='showGuide'){setPreference({guide:false});tab='测评中心';render();}
+ if(id==='dismissBackup'){setPreference({dismissed:true});render();}
+});
+function featurePreview(){
+ const d=document.createElement('dialog');d.className='feature-preview';
+ d.innerHTML='<h1>英语研习室能做什么</h1><p>当前实际收录 '+bank.length+' 题 · A1–C2 · 18 个内部参考阶段</p><div class="grid">'+vfFeaturePages.filter(([name])=>name!=='设置').map(([name])=>'<article><h2>'+esc(name)+'</h2><p>'+esc(({测评中心:'快速、标准和深度测评，定位下一步练习重点。',我的成长:'18 站成长地图、学习打卡和可保存的周报。',模考:'20 题限时练习，支持退出续答和自动交卷。',备考指导:'按目标和可用时间制定学习安排。',词汇量检测:'分层识词自测，提供粗略词汇量参考。',诊断报告:'四维分析、复测对比和本地成绩海报。',最近做题:'回看答题过程与中文解析。',错题本:'集中重做错题，连续答对三次后移出。',历史记录:'查看历次测评记录和变化。',题库与规则:'查看实际题量、内部阶段与评价规则。',授权与换机:'导出学习备份，在已授权的新浏览器恢复。',使用帮助:'阅读现有操作说明和常见问题。',服务评价:'生成并分享自己的使用反馈。'})[name]||'打开相应页面查看最新功能。')+'</p></article>').join('')+'</div><p>按需缓存题目、离线练习、导出备份换机。已缓存内容可离线使用。</p><button type="button">关闭展示</button>';
+ d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+}
+const previewButton=document.createElement('button');previewButton.id='featurePreview';previewButton.textContent='功能展示';previewButton.onclick=featurePreview;document.body.append(previewButton);
+if(/MicroMessenger|\bQQ\//i.test(navigator.userAgent)&&!sessionStorage.getItem('vf.inapp.dismiss')){
+ const banner=document.createElement('aside');banner.className='browser-banner noPrint';const text=document.createElement('span');text.textContent='请用 Safari 或系统浏览器打开，离线功能才可靠';const close=document.createElement('button');close.textContent='关闭';close.onclick=()=>{sessionStorage.setItem('vf.inapp.dismiss','1');banner.remove();};banner.append(text,close);document.body.prepend(banner);
+}
+
+function home(){return homeNotices()+homeContent();}
 boot();
 </script><script src="./offline.js"></script></html>

@@ -183,7 +183,12 @@ html[data-theme=dark] body,html[data-theme=dark] header,html[data-theme=dark] se
 html[data-theme=dark] p,html[data-theme=dark] small,html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] header strong,html[data-theme=dark] summary,html[data-theme=dark] nav button{color:#e0eee2}
 html[data-theme=dark] .vf-map span,html[data-theme=dark] th{background:#294236}
 #featurePreview{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));z-index:890;min-height:44px;font-size:13px;padding:8px;border-radius:10px;background:#185747;color:white}
-.feature-preview{width:min(700px,92vw);max-height:80vh;overflow:auto;box-sizing:border-box;padding:20px;border-radius:14px}
+.feature-preview{width:min(700px,92vw);max-height:80vh;max-height:80dvh;overflow:hidden;box-sizing:border-box;padding:0;border-radius:14px}
+.feature-preview[open]{display:flex;flex-direction:column}
+.preview-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 18px;border-bottom:1px solid #aebfb4}
+.preview-top h1{font-size:clamp(18px,4vw,26px);margin:0}
+.preview-top button{flex:0 0 48px;height:48px;padding:0;line-height:1;font-size:30px;color:#fff;background:#185747;border:0;border-radius:50%}
+.preview-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 18px 18px}
 .browser-banner{padding:8px 16px;background:#fff3cc;color:#273c2e;display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap}
 .exam-focus #featurePreview{display:none}
 @media print{#featurePreview{display:none!important}}
@@ -925,7 +930,8 @@ document.addEventListener('click',e=>{
 });
 function featurePreview(){
  const d=document.createElement('dialog');d.className='feature-preview';
- d.innerHTML='<h1>英语研习室能做什么</h1><p>当前实际收录 '+bank.length+' 题 · A1–C2 · 18 个内部参考阶段</p><div class="grid">'+vfFeaturePages.filter(([name])=>name!=='设置').map(([name])=>'<article><h2>'+esc(name)+'</h2><p>'+esc(({测评中心:'快速、标准和深度测评，定位下一步练习重点。',我的成长:'18 站成长地图、学习打卡和可保存的周报。',模考:'20 题限时练习，支持退出续答和自动交卷。',备考指导:'按目标和可用时间制定学习安排。',词汇量检测:'分层识词自测，提供粗略词汇量参考。',诊断报告:'四维分析、复测对比和本地成绩海报。',最近做题:'回看答题过程与中文解析。',错题本:'集中重做错题，连续答对三次后移出。',历史记录:'查看历次测评记录和变化。',题库与规则:'查看实际题量、内部阶段与评价规则。',授权与换机:'导出学习备份，在已授权的新浏览器恢复。',使用帮助:'阅读现有操作说明和常见问题。',服务评价:'生成并分享自己的使用反馈。'})[name]||'打开相应页面查看最新功能。')+'</p></article>').join('')+'</div><p>按需缓存题目、离线练习、导出备份换机。已缓存内容可离线使用。</p><button type="button">关闭展示</button>';
+ d.setAttribute('aria-labelledby','previewTitle');
+ d.innerHTML='<div class="preview-top"><h1 id="previewTitle">英语研习室能做什么</h1><button type="button" aria-label="关闭展示" autofocus>×</button></div><div class="preview-scroll"><p>当前实际收录 '+bank.length+' 题 · A1–C2 · 18 个内部参考阶段</p><div class="grid">'+vfFeaturePages.filter(([name])=>name!=='设置').map(([name])=>'<article><h2>'+esc(name)+'</h2><p>'+esc(({测评中心:'快速、标准和深度测评，定位下一步练习重点。',我的成长:'18 站成长地图、学习打卡和可保存的周报。',模考:'20 题限时练习，支持退出续答和自动交卷。',备考指导:'按目标和可用时间制定学习安排。',词汇量检测:'分层识词自测，提供粗略词汇量参考。',诊断报告:'四维分析、复测对比和本地成绩海报。',最近做题:'回看答题过程与中文解析。',错题本:'集中重做错题，连续答对三次后移出。',历史记录:'查看历次测评记录和变化。',题库与规则:'查看实际题量、内部阶段与评价规则。',授权与换机:'导出学习备份，在已授权的新浏览器恢复。',使用帮助:'阅读现有操作说明和常见问题。',服务评价:'生成并分享自己的使用反馈。'})[name]||'打开相应页面查看最新功能。')+'</p></article>').join('')+'</div><p>按需缓存题目、离线练习、导出备份换机。已缓存内容可离线使用。</p></div>';
  d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 }
 const previewButton=document.createElement('button');previewButton.id='featurePreview';previewButton.textContent='功能展示';previewButton.onclick=featurePreview;document.body.append(previewButton);

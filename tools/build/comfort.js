@@ -34,7 +34,8 @@ document.addEventListener('click',e=>{
 });
 function featurePreview(){
  const d=document.createElement('dialog');d.className='feature-preview';
- d.innerHTML='<h1>英语研习室能做什么</h1><p>当前实际收录 '+bank.length+' 题 · A1–C2 · 18 个内部参考阶段</p><div class="grid">'+vfFeaturePages.filter(([name])=>name!=='设置').map(([name])=>'<article><h2>'+esc(name)+'</h2></article>').join('')+'</div><p>按需缓存题目、离线练习、导出备份换机。已缓存内容可离线使用。</p><button type="button">关闭展示</button>';
+ d.setAttribute('aria-labelledby','previewTitle');
+ d.innerHTML='<div class="preview-top"><h1 id="previewTitle">英语研习室能做什么</h1><button type="button" aria-label="关闭展示" autofocus>×</button></div><div class="preview-scroll"><p>当前实际收录 '+bank.length+' 题 · A1–C2 · 18 个内部参考阶段</p><div class="grid">'+vfFeaturePages.filter(([name])=>name!=='设置').map(([name])=>'<article><h2>'+esc(name)+'</h2></article>').join('')+'</div><p>按需缓存题目、离线练习、导出备份换机。已缓存内容可离线使用。</p></div>';
  d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 }
 const previewButton=document.createElement('button');previewButton.id='featurePreview';previewButton.textContent='功能展示';previewButton.onclick=featurePreview;document.body.append(previewButton);

@@ -1,0 +1,27 @@
+{
+  "added": 102,
+  "total": 941,
+  "modules": [
+    227,
+    262,
+    202,
+    250
+  ],
+  "newModules": [
+    24,
+    24,
+    24,
+    30
+  ],
+  "answerPositions": [
+    34,
+    34,
+    34
+  ],
+  "translationCount": 941,
+  "newPassages": 6,
+  "first": "VF-0840",
+  "last": "VF-0941",
+  "checks": "schema, normalized stem+passage dedup, option uniqueness, key/explanation correspondence, translation coverage, JS syntax; editorial difficulty not calibrated",
+  "priorQuestionsPreserved": true
+}

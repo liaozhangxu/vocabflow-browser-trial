@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>VocabFlow 极速发货</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'"><title>VocabFlow 极速发货</title><style>
 *{box-sizing:border-box}body{font:16px/1.55 system-ui,-apple-system,sans-serif;max-width:560px;margin:auto;padding:24px;background:#f4f6f0;color:#183e34}h1{font-size:32px;margin:10px 0}h2{font-size:20px}section{background:#fff;border:1px solid #dce6dc;border-radius:16px;padding:20px;margin:20px 0}label{display:block;font-weight:650;margin:12px 0 6px}input,textarea{display:block;width:100%;font:16px system-ui;padding:12px;border:1px solid #b9c9bf;border-radius:9px;overflow-wrap:anywhere;background:#fbfcfa}button{font:650 16px system-ui;border:0;border-radius:10px;padding:14px;background:#185747;color:white;width:100%;margin:12px 0 0;min-height:48px}button.alt{background:#e7efe9;color:#185747}button:disabled{opacity:.4}summary{cursor:pointer;color:#45665a;margin-top:15px}small{color:#53665b}#status{overflow-wrap:anywhere;color:#185747}[hidden]{display:none!important}
 #manageLicense{margin-top:18px;border-top:1px solid #dce6dc}#manageLicense summary{padding:12px 0;font-weight:700}#licenseInfo{display:block;white-space:pre-line;overflow-wrap:anywhere;margin-top:12px}</style></head><body><small>VOCABFLOW · 卖家专用</small><h1>极速发货</h1><p>粘贴设备码，生成授权，复制发给买家。</p><section id="unavailable"><h2>正在检查发货链接…</h2><p id="setupHelp">请直接打开卖家专用完整链接。该链接无需口令或首次启用。</p></section>
-<section id="work" hidden><label for="device">买家设备识别码</label><textarea id="device" rows="3" placeholder="粘贴 VFD- 开头的识别码" autocapitalize="none" spellcheck="false"></textarea><button class="alt" id="pasteDevice" type="button">一键粘贴设备码</button><details><summary>换机补发（新订单不用）</summary><label for="old">原授权 ID</label><input id="old" autocapitalize="none" spellcheck="false"></details><button id="generate">生成授权码</button><div id="result" hidden><label for="token">买家授权码</label><textarea id="token" readonly rows="4"></textarea><button id="copyToken">复制授权码</button><button class="alt" id="copyLink">复制自动激活链接</button><small>发给买家任意一种即可；须在提交设备码的同一浏览器使用。</small><details><summary>授权 ID（换机时使用）</summary><input id="orderId" readonly><button class="alt" id="copyId">复制授权 ID</button></details><button class="alt" id="next">下一单</button></div><details id="manageLicense"><summary>作废 / 恢复验收码</summary>
+<section id="work" hidden><label for="device">买家设备识别码</label><textarea id="device" rows="3" placeholder="粘贴 VFD- 开头的识别码" autocapitalize="none" spellcheck="false"></textarea><button class="alt" id="pasteDevice" type="button">一键粘贴设备码</button><details><summary>换机补发（新订单不用）</summary><label for="old">原授权 ID</label><input id="old" autocapitalize="none" spellcheck="false"></details><button id="generate">生成授权码</button><div id="result" hidden><label for="token">买家授权码</label><textarea id="token" readonly rows="4"></textarea><button id="copyToken">复制授权码</button><button class="alt" id="copyLink">复制自动激活链接</button><small>发给买家任意一种即可；须在提交设备码的同一浏览器使用。</small><details><summary>授权 ID（换机时使用）</summary><input id="orderId" readonly><button class="alt" id="copyId">复制授权 ID</button></details><button class="alt" id="next">下一单</button></div><button type="button" id="openManagement" class="alt" aria-expanded="false" aria-controls="manageLicense">作废未付款订单的验收码</button><div id="manageLicense" hidden>
 <label for="licenseInput">原验收码</label><input id="licenseInput" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 VFD1 开头的完整验收码">
-<label id="adminLabel" hidden>授权管理密码<input id="adminPassword" type="password" autocomplete="off"></label>
+<details><summary>启用本页直接提交（仅卖家）</summary><label for="writeKey">此仓库的 GitHub 细粒度访问令牌</label><input id="writeKey" type="password" spellcheck="false" autocomplete="off"><small>仅选择 vocabflow-browser-trial 仓库，Contents 设为读写。令牌仅在当前页面内使用，关闭即清除。留空可到 GitHub 确认。</small></details>
 <button type="button" id="inspect" class="alt">查询状态</button>
-<output id="licenseInfo" role="status" aria-live="polite">粘贴验收码查询。作废或恢复需要用仓库管理账号在 GitHub 确认。</output>
-<button type="button" id="changeLicense" hidden></button></details></section><p id="status" role="status" aria-live="polite"></p><small>完整发货链接本身即签发权限，请私下保存，不要发给买家或公开分享。页面无需保存浏览器权限。</small>
+<output id="licenseInfo" role="status" aria-live="polite">粘贴未付款订单的原码并查询。请先核对收款记录。</output>
+<button type="button" id="changeLicense" hidden></button></div></section><p id="status" role="status" aria-live="polite"></p><small>完整发货链接本身即签发权限，请私下保存，不要发给买家或公开分享。页面无需保存浏览器权限。</small>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -106,11 +106,36 @@ async function inspectLedger(){
 }
 $('licenseInput').oninput=()=>{revision++;selected=null;change.hidden=true;display.textContent='';};
 $('inspect').onclick=inspectLedger;
-change.onclick=()=>{
+$('openManagement').onclick=()=>{
+ const panel=$('manageLicense');panel.hidden=!panel.hidden;
+ $('openManagement').setAttribute('aria-expanded',String(!panel.hidden));
+ if(!panel.hidden)$('licenseInput').focus();
+};
+change.onclick=async()=>{
  if(!selected||!signer)return;
  const {fingerprint,version,revoked}=selected,action=revoked?'恢复':'作废';
- if(!confirm('确认'+action+'指纹 '+fingerprint.slice(0,12)+' 对应的验收码？下一页需由仓库管理者提交。'))return;
+ if(!confirm('确认'+action+'指纹 '+fingerprint.slice(0,12)+' 对应的验收码？请核实该订单。'))return;
  const next=version+1,path='license-status/'+fingerprint+'/'+next+'.json';
+ const writeKey=$('writeKey').value.trim();
+ if(writeKey){
+  const submitted=selected;change.disabled=true;
+  try{
+   const payload=JSON.stringify({version:next,status:revoked?'restored':'revoked',at:new Date().toISOString()});
+   const response=await fetch('https://api.github.com/repos/liaozhangxu/vocabflow-browser-trial/contents/'+path,{
+    method:'PUT',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+    headers:{Authorization:'Bearer '+writeKey,'Content-Type':'application/json'},
+    body:JSON.stringify({branch:'main',message:'更新单个授权状态',content:btoa(payload)})
+   });
+   if(selected!==submitted)return;
+   if(response.status===201){
+    selected=null;change.hidden=true;display.textContent='已提交'+action+'。网站发布后再查询即可确认生效，买家联网时自动核对。';
+   }else if(response.status===409||response.status===422){
+    selected=null;change.hidden=true;display.textContent='有更新或提交冲突，请稍后重新查询。';
+   }else{display.textContent='未确认提交。请检查仓库写权限，或清空令牌改用 GitHub 确认。';}
+  }catch{if(selected===submitted)display.textContent='连接中断，请先重新查询再操作。';}
+  finally{change.disabled=false;}
+  return;
+ }
  const url=new URL('https://github.com/liaozhangxu/vocabflow-browser-trial/new/main');
  url.searchParams.set('filename',path);url.searchParams.set('value',JSON.stringify({version:next,status:revoked?'restored':'revoked',at:new Date().toISOString()}));
  display.textContent='请在 GitHub 点 Commit changes 提交到 main。发布后回本页重新查询，确认状态。';

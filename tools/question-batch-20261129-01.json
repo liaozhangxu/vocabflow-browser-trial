@@ -1,0 +1,27 @@
+{
+  "added": 120,
+  "total": 719,
+  "modules": [
+    173,
+    208,
+    148,
+    190
+  ],
+  "newModules": [
+    30,
+    30,
+    30,
+    30
+  ],
+  "answerPositions": [
+    40,
+    40,
+    40
+  ],
+  "translationCount": 719,
+  "newPassages": 6,
+  "first": "VF-0600",
+  "last": "VF-0719",
+  "checks": "schema, unique normalized stem+passage, option uniqueness, key/explanation correspondence, translation coverage, JS syntax; editorial difficulty not calibrated",
+  "priorQuestionsPreserved": true
+}

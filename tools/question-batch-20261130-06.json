@@ -1,0 +1,27 @@
+{
+  "added": 120,
+  "total": 1905,
+  "modules": [
+    509,
+    586,
+    420,
+    390
+  ],
+  "newModules": [
+    0,
+    0,
+    0,
+    120
+  ],
+  "answerPositions": [
+    45,
+    40,
+    35
+  ],
+  "translationCount": 1905,
+  "newPassages": 24,
+  "first": "VF-1786",
+  "last": "VF-1905",
+  "checks": "affected-shard hashes, passage uniqueness in affected shards, stem+passage dedup, index IDs, unique options, key/explanation alignment and translation coverage; difficulty provisional and browser tests not performed",
+  "priorQuestionsPreserved": true
+}

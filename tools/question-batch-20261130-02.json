@@ -1,0 +1,29 @@
+{
+  "added": 42,
+  "total": 1035,
+  "modules": [
+    259,
+    286,
+    220,
+    270
+  ],
+  "newModules": [
+    16,
+    8,
+    8,
+    10
+  ],
+  "answerPositions": [
+    14,
+    14,
+    14
+  ],
+  "translationCount": 1035,
+  "newPassages": 2,
+  "first": "VF-0994",
+  "last": "VF-1035",
+  "checks": "schema, unique choices, dedup within affected shards and batch, answer/explanation alignment, translation coverage, SHA-256 shard hashes and index revision; browser regression and empirical difficulty not tested",
+  "priorQuestionsPreserved": true,
+  "newIndexBytes": 289075,
+  "skipped": []
+}

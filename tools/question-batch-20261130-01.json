@@ -1,0 +1,30 @@
+{
+  "added": 52,
+  "total": 993,
+  "modules": [
+    243,
+    278,
+    212,
+    260
+  ],
+  "newModules": [
+    16,
+    16,
+    10,
+    10
+  ],
+  "answerPositions": [
+    18,
+    17,
+    17
+  ],
+  "translationCount": 993,
+  "newPassages": 2,
+  "first": "VF-0942",
+  "last": "VF-0993",
+  "checks": "schema, unique choices, dedup within affected shards and batch, answer/explanation alignment, translation coverage, SHA-256 shard hashes and index revision; browser regression and empirical difficulty not tested",
+  "priorQuestionsPreserved": true,
+  "oldIndexBytes": 279416,
+  "newIndexBytes": 284802,
+  "skipped": []
+}

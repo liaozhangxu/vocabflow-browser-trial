@@ -1,0 +1,26 @@
+{
+  "added": 300,
+  "total": 2585,
+  "modules": [
+    759,
+    886,
+    420,
+    520
+  ],
+  "newModules": [
+    0,
+    300,
+    0,
+    0
+  ],
+  "first": "VF-2286",
+  "last": "VF-2585",
+  "answerPositions": [
+    100,
+    100,
+    100
+  ],
+  "skips": [],
+  "checks": "affected shard hashes, stem dedup within affected shards and batch, unique choices, key/explanation alignment, translation and index coverage; contextual cloze practice, provisional difficulty, no browser regression",
+  "priorQuestionsPreserved": true
+}

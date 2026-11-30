@@ -1,0 +1,20 @@
+{
+  "added": 250,
+  "total": 2285,
+  "modules": [
+    759,
+    586,
+    420,
+    520
+  ],
+  "newModules": [
+    250,
+    0,
+    0,
+    0
+  ],
+  "first": "VF-2036",
+  "last": "VF-2285",
+  "checks": "staged affected shard SHA-256, exact stem dedup, unique choices, key/explanation alignment, translation coverage; remapped IDs and disjoint shard verification; pattern-based practice; difficulty and browser regression not verified",
+  "priorQuestionsPreserved": true
+}

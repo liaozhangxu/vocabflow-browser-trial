@@ -1,0 +1,26 @@
+{
+  "added": 200,
+  "total": 2785,
+  "modules": [
+    759,
+    886,
+    620,
+    520
+  ],
+  "newModules": [
+    0,
+    0,
+    200,
+    0
+  ],
+  "first": "VF-2586",
+  "last": "VF-2785",
+  "answerPositions": [
+    67,
+    67,
+    66
+  ],
+  "skips": [],
+  "checks": "affected shard SHA-256, stem dedup within affected shards and batch, unique choices, key/explanation alignment, translation and index coverage; paired contextual synonym practice, provisional difficulty and browser regression not tested",
+  "priorQuestionsPreserved": true
+}

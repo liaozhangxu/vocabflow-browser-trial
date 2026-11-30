@@ -1,0 +1,28 @@
+{
+  "added": 15,
+  "total": 2035,
+  "modules": [
+    509,
+    586,
+    420,
+    520
+  ],
+  "newModules": [
+    0,
+    0,
+    0,
+    15
+  ],
+  "answerPositions": [
+    5,
+    5,
+    5
+  ],
+  "translationCount": 2035,
+  "newPassages": 3,
+  "first": "VF-2021",
+  "last": "VF-2035",
+  "checks": "concurrent changes preserved; affected current/draft shard hashes, passage dedup across affected shards, index IDs, unique options, key/explanation alignment, translation coverage; browser and editorial calibration not performed",
+  "priorQuestionsPreserved": true,
+  "draftCommit": "401c383df102541097717f65f60631290f1033a8"
+}

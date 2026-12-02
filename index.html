@@ -366,11 +366,11 @@ let entitlement=null,authBusy=false;
 function loginIllustrated(){
  const panel=(n,title,description,mock)=>'<div class="li-card"><div class="li-heading"><span class="li-num">'+n+'</span>'+title+'</div><p>'+description+'</p><div class="li-mock" aria-hidden="true">'+mock+'</div></div>';
  const top=label=>'<div class="li-mock-top"><span>'+label+'</span><span>操作示意</span></div>';
- return '<details class="login-illustrated"><summary>首次登录 · 点击查看六步图解</summary><p class="li-caption">无需注册账号，也不需要下载 App。以下为操作示意，示例码不能用于激活。</p><div class="li-grid">'+
+ return '<details class="login-illustrated"><summary>朋友专属验收码 · 查看手动激活图解</summary><p class="li-caption">无需注册账号，也不需要下载 App。以下为操作示意，示例码不能用于激活。</p><div class="li-grid">'+
  panel('01','先选定学习浏览器','点击卖家发来的学习网址。若需要离线学习，建议在获取设备码之前，就用 Safari、Chrome、Edge 或兼容的安卓系统浏览器打开。',top('微信 / 手机浏览器')+'<div class="li-menu"><div>右上角 ···</div><div>在浏览器打开（名称可能不同）</div></div><div class="li-browser"><span>iPhone · Safari</span><span>安卓 · 系统浏览器</span><span>电脑 · Edge / Chrome</span></div><span class="li-pointer">先确定长期学习的入口</span>')+
  panel('02','复制你的设备识别码','向下找到“设备识别码”。等待生成后，点击“复制设备识别码”。若系统限制自动复制，请长按选择全部，再复制。',top('VocabFlow · 激活页面')+'<span class="li-line">设备识别码</span><span class="li-fakefield">VFD-1234…abcd（示例）</span><span class="li-fakebutton li-highlight">复制设备识别码</span><span class="li-pointer">↑ 点击这里复制</span>')+
  panel('03','把设备码发给卖家','返回原购买平台的客服会话，把刚才复制的完整 VFD- 设备码发送给卖家。卖家会依据此码签发你的专属授权。',top('原购买平台 · 客服会话')+'<div class="li-chat"><div class="li-bubble out"><small>你</small>你好，这是我的设备码：<br>VFD-1234…abcd（示例）</div><div class="li-bubble in"><small>卖家</small>收到，这是你的专属授权码：<br>VFD1.示例…</div></div><span class="li-pointer">长按卖家发来的完整授权码并复制</span>')+
- panel('04','粘贴授权码并验证','回到步骤 02 的同一浏览器。在“卖家发给你的授权码”输入框长按粘贴，点击“验证并进入测评”。',top('VocabFlow · 激活页面')+'<span class="li-line">卖家发给你的授权码</span><span class="li-fakefield li-highlight">VFD1.示例…（不可使用）</span><span class="li-pointer">↑ 在此粘贴完整授权码</span><span class="li-fakebutton">验证并进入测评</span>')+
+ panel('04','粘贴授权码并验证','回到步骤 02 的同一浏览器。在“粘贴订单通行码或专属验收码”输入框长按粘贴，点击“验证并进入测评”。',top('VocabFlow · 激活页面')+'<span class="li-line">卖家发给你的授权码</span><span class="li-fakefield li-highlight">VFD1.示例…（不可使用）</span><span class="li-pointer">↑ 在此粘贴完整授权码</span><span class="li-fakebutton">验证并进入测评</span>')+
  panel('05','看到测评中心即完成','激活成功后，会自动进入测评中心。以后在同一浏览器打开原学习网址即可；不必每次输入授权码。',top('VocabFlow · 测评中心')+'<div class="li-ok"><i>✓</i>激活成功</div><span class="li-line">选择测评</span><div class="li-browser"><span>快速</span><span>标准</span><span>深度</span></div>')+
  panel('06','收到自动激活链接怎么办？','如果卖家发的是自动激活链接，也可复制完整链接到步骤 02 的同一浏览器打开，自动验证。若微信打开方式不一致，优先使用手动授权码。',top('卖家消息 · 自动激活链接')+'<span class="li-line">买家专属激活链接</span><span class="li-fakefield">学习网址/#activate=…（示例）</span><span class="li-fakebutton">在原学习浏览器打开</span><span class="li-pointer">勿在另一个浏览器重新激活</span>')+
  '</div><div class="li-reminder"><b>请牢记：</b>微信只是传递设备码和授权码的渠道。微信内置浏览器与 Safari 等可能拥有不同的设备身份。在哪里复制设备码，就在哪里激活；不要使用无痕模式或清除网站数据。若提示设备不匹配，请联系卖家补发。微信内置浏览器的离线功能并不保证可用。</div><a class="li-jump" href="#activationForm">已看懂，前往复制设备码和激活 ↓</a></details>';
@@ -380,7 +380,7 @@ function lockView(message=''){
  document.querySelector('#nav').replaceChildren();
  document.querySelector('#mark').textContent='';
  app.innerHTML=studyIntro('英语研习室','制定备考计划，练习词汇、语法和阅读，回看错题与学习进度。')+
- '<section class="entry"><h2>激活本浏览器的个人学习授权</h2><p>本产品采用一次签发、浏览器专属授权。首次购买请参考下方图解完成激活。</p>'+loginIllustrated()+'<div id="activationForm" class="li-form" tabindex="-1"><p><small>授权版本：2026.11.29.4 · 旧 VF1 试用码已停用。</small></p><label for="deviceCode">设备识别码</label><textarea id="deviceCode" readonly rows="2">正在生成…</textarea><button data-cmd="copydevice">复制设备识别码</button><p><small>复制后，请发给原购买平台的卖家客服。</small></p><label for="token">卖家发给你的授权码</label><textarea id="token" placeholder="VFD1.…" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button data-cmd="activate" class="primary">验证并进入测评</button><p role="status" id="licenseStatus"></p></div></section>'+helpPage(false);
+ '<section class="entry"><h2>打开我的学习空间</h2><p>收到订单通行码？直接粘贴到下方，点击“验证并进入测评”即可。朋友手动领取专属验收码，请展开图解。</p>'+loginIllustrated()+'<div id="activationForm" class="li-form" tabindex="-1"><details><summary>手动领取朋友专属验收码 · 复制设备码</summary><label for="deviceCode">设备识别码</label><textarea id="deviceCode" readonly rows="2">正在生成…</textarea><button data-cmd="copydevice">复制设备识别码</button><p><small>复制后发给签发人，在这个浏览器使用对方回复的专属验收码。</small></p></details><label for="token">粘贴订单通行码或专属验收码</label><textarea id="token" placeholder="粘贴收到的完整代码" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button data-cmd="activate" class="primary">验证并进入测评</button><p role="status" id="licenseStatus"></p></div></section>'+helpPage(false);
  const status=document.querySelector('#licenseStatus'),field=document.querySelector('#deviceCode');
  status.textContent=message;
  VFDevice.code().then(x=>{if(field.isConnected)field.value=x}).catch(e=>{if(field.isConnected){field.value='';status.textContent=e.message}});
@@ -428,20 +428,32 @@ const vfLedger=(()=>{
  return {read};
 })();
 
+const platformAccess='platform-access-v1';
 const expiredNotice='该验收码已失效，请联系卖家';
 async function refreshLicense(){
  const code=localStorage.getItem(tokenKey);if(!code)return;
  if(!entitlement){try{await unlock(code);}catch(e){if(localStorage.getItem(tokenKey)===code)lockView(e.message);}return;}
+ if(entitlement===platformAccess)return;
  const state=await vfLedger.read(code);
  if(localStorage.getItem(tokenKey)===code && state.revoked){entitlement=null;vfWordSession=null;lockView(expiredNotice);}
 }
 window.addEventListener('online',()=>refreshLicense().catch(()=>{}));
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshLicense().catch(()=>{});});
 async function unlock(code){
- if(code.trim().startsWith('VF1.'))throw Error('旧 VF1 验收码已停用，请获取新的设备专属授权。');
  code=code.trim();
- const id=await VFDevice.verify(code);
- if((await vfLedger.read(code)).revoked){
+ if(code.startsWith('VF1.'))throw Error('旧 VF1 验收码已停用，请获取新的设备专属授权。');
+ const shared=/^VFP-/i.test(code);
+ let id;
+ if(shared){
+  code=code.toUpperCase();
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
+  const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+  if(hex!=='25c2182ebb1166d2fc98e5759843dd592858defd3316d02c92905cd28ca3408d')throw Error('通行码不正确，请复制订单消息里的完整通行码。');
+  id=platformAccess;
+ }else{
+  id=await VFDevice.verify(code);
+ }
+ if(!shared && (await vfLedger.read(code)).revoked){
   const prior=localStorage.getItem(tokenKey);
   if(!prior||code===prior){localStorage.setItem(tokenKey,code);entitlement=null;vfWordSession=null;}
   throw Error(expiredNotice);
@@ -449,7 +461,7 @@ async function unlock(code){
  const stored=localStorage.getItem('vocabflow.sessions.v1.'+id);
  const records=stored?JSON.parse(stored):{sessions:[]};
  localStorage.setItem(tokenKey,code.trim());
- lastSaved=stored;db=records;entitlement=id;applyDisplay();document.querySelector('#mark').textContent='VocabFlow · 本浏览器授权 '+id;const mark=document.querySelector('#mark');const tip=document.createElement('span');tip.className='vf-browser-tip';tip.textContent='温馨提示：更换浏览器（即使是同一台手机）可能需要重新激活，请联系原卖家获取新的验收码。';mark.appendChild(tip);
+ lastSaved=stored;db=records;entitlement=id;applyDisplay();document.querySelector('#mark').textContent=shared?'VocabFlow · 订单通行码':'VocabFlow · 本浏览器授权 '+id;const mark=document.querySelector('#mark');const tip=document.createElement('span');tip.className='vf-browser-tip';tip.textContent=shared?'换机时，在新浏览器输入订单通行码，再导入自己的学习备份。':'温馨提示：更换浏览器（即使是同一台手机）可能需要重新激活，请联系原卖家获取新的验收码。';mark.appendChild(tip);
  render();
 }
 function takeActivationLink(){
@@ -513,7 +525,7 @@ async function restore(file){
  }catch(e){alert(e.message)}
 }
 function licensePage(){
- return '<h1>授权与换机</h1>'+section('备份学习记录','<p>当前设备已保存 '+db.sessions.length+' 次测评与练习，共 '+all().length+' 次作答。导出文件可保存答题进度、错题和历史报告所需的数据。</p>'+btn('导出学习记录','backup','','primary'))+section('在新设备恢复','<ol><li>在旧设备导出 JSON，保存或发送给自己。</li><li>在新设备打开同一网址，向卖家提供新设备识别码及原授权ID，取得新签名授权。</li><li>选择备份文件，恢复后即可接着学。</li></ol><label>选择学习备份 <input type="file" id="restore" accept=".json,application/json"></label>')+section('个人学习授权','<p>'+entitlement+'</p><p>此授权绑定当前浏览器，换机需联系卖家重新签发；旧设备离线授权无法远程撤销。请保管授权ID、授权码和备份文件。</p>'+btn('复制授权 ID','copylicense')+btn('退出此授权','logout'))+section('需要帮助？',btn('查看使用教程','tab','使用帮助'));
+ return '<h1>授权与换机</h1>'+section('备份学习记录','<p>当前设备已保存 '+db.sessions.length+' 次测评与练习，共 '+all().length+' 次作答。导出文件可保存答题进度、错题和历史报告所需的数据。</p>'+btn('导出学习记录','backup','','primary'))+section('在新设备恢复','<ol><li>在旧设备导出 JSON，保存或发送给自己。</li><li>在新设备打开同一网址。'+(entitlement===platformAccess?'输入订单里的通行码。':'向签发人提供新设备码及原授权 ID，取得新的专属验收码。')+'</li><li>选择备份文件，恢复后即可接着学。</li></ol><label>选择学习备份 <input type="file" id="restore" accept=".json,application/json"></label>')+section('个人学习授权',(entitlement===platformAccess?'<p>订单通行码可在新浏览器再次输入。学习记录保存在当前浏览器。</p>':'<p>'+entitlement+'</p><p>此授权绑定当前浏览器，换机需联系卖家重新签发；旧设备离线授权无法远程撤销。请保管授权ID、授权码和备份文件。</p>'+btn('复制授权 ID','copylicense'))+btn('退出此授权','logout'))+section('需要帮助？',btn('查看使用教程','tab','使用帮助'));
 }
 
 const localStages=['初中英语基础','初中英语进阶','高中英语及高考基础','高考进阶、大学英语四六级相关能力','大学英语高级阶段、雅思高分相关能力','高级学术英语及接近精通的语言理解能力'];
@@ -720,11 +732,11 @@ function helpPage(unlocked=true){
  const copyID=unlocked?'<p>当前授权 ID：<span id="currentLicenseId">'+esc(entitlement)+'</span></p>'+btn('复制授权 ID','copylicense'):'<p>已激活用户可在“授权与换机”查看原授权 ID。</p>';
  const backupBtns=unlocked?'<div class="guide-links">'+btn('导出学习备份','backup')+btn('前往换机恢复','tab','授权与换机')+'</div>':'';
  return '<section class="guide-help noPrint" id="guidePanel" tabindex="-1"><p class="guide-label">VOCABFLOW · 使用指南</p><h2>使用帮助与常见问题</h2><p>第一次使用、换机、更新和离线学习都可以在这里查看。</p>'+
- item('01　首次激活 / 登录教程','<ol><li>在您准备长期使用的浏览器打开本网站。</li><li>复制 VFD- 设备识别码，通过原购买平台客服发送给卖家。</li><li>收到 VFD1. 授权码后，回到同一浏览器，粘贴并点击“验证并进入测评”。如收到自动激活链接，请在同一浏览器打开。</li></ol><p>不需要注册账号。授权成功后，本浏览器会保存授权。</p>')+
+ item('01　首次激活 / 登录教程','<p>订单通行码：直接粘贴订单中的完整代码，点击“验证并进入测评”。</p><b>手动领取专属验收码</b><ol><li>在您准备长期使用的浏览器打开本网站。</li><li>复制 VFD- 设备识别码，通过原购买平台客服发送给卖家。</li><li>收到 VFD1. 授权码后，回到同一浏览器，粘贴并点击“验证并进入测评”。如收到自动激活链接，请在同一浏览器打开。</li></ol><p>不需要注册账号。授权成功后，本浏览器会保存授权。</p>')+
  item('02　如何开始测评','<ol><li>打开测评中心，选择适合自己的起始难度。</li><li>选择快速、标准或深度测评，按题目作答。</li><li>结束后查看诊断报告、知识点及错题本，再进行补救练习。</li></ol><p>CEFR 等级仅供学习参考，不是官方考试成绩。</p>')+
- item('03　如何换手机 / 换浏览器','<ol><li>旧设备仍可访问时，先在“授权与换机”导出学习备份，并记录原授权 ID。</li><li>在新手机或新浏览器打开原网址，复制新设备码。</li><li>向原卖家发送新设备码及原授权 ID，申请重新签发。</li><li>使用新授权激活后，在“授权与换机”选择原 JSON 备份恢复记录。</li></ol><p>不需要先注销旧设备。离线旧授权无法远程即时撤销。请勿直接把旧授权码粘贴到其他浏览器。</p>'+copyID+backupBtns)+
+ item('03　如何换手机 / 换浏览器','<p>订单通行码：旧设备导出备份，新浏览器输入原通行码，再导入自己的备份。</p><b>专属验收码换机</b><ol><li>旧设备仍可访问时，先在“授权与换机”导出学习备份，并记录原授权 ID。</li><li>在新手机或新浏览器打开原网址，复制新设备码。</li><li>向原卖家发送新设备码及原授权 ID，申请重新签发。</li><li>使用新授权激活后，在“授权与换机”选择原 JSON 备份恢复记录。</li></ol><p>不需要先注销旧设备。离线旧授权无法远程即时撤销。请勿直接把旧授权码粘贴到其他浏览器。</p>'+copyID+backupBtns)+
  item('04　如何更新版本 / 题库','<ol><li>保持联网并打开原网址，系统自动监测新版，也可点击“监测新版本”。</li><li>新版下载完成后自动刷新，正在测评时等待完成。</li><li>若当前浏览器不支持离线缓存，请关闭页面后重新打开原网址。</li></ol><p>正常更新应保留学习记录。重要记录建议提前导出备份；请勿为更新而清除网站数据。</p>'+btn('前往检查更新','guideupdate'))+
- item('05　离线学习与添加到主屏幕','<ol><li>iPhone / iPad：使用 Safari；安卓：使用支持离线缓存的系统浏览器或 Chrome；电脑：使用 Edge / Chrome。</li><li>联网打开并激活，确认页面显示“此浏览器已准备好离线使用”，再测试断网重新打开。</li><li>需要桌面入口时，在浏览器分享或菜单中选择“添加到主屏幕”或“安装应用”。若桌面入口生成新的设备码，需要联系卖家补发。</li></ol><p><a href="#desktopGuide" data-cmd="installguide">查看苹果、安卓、Windows 详细桌面安装教程 ↓</a></p><p class="guide-tip">微信等内置浏览器可能无法缓存离线副本，不能保证离线使用。设备支持情况以实际测试为准。</p>')+
+ item('05　离线学习与添加到主屏幕','<ol><li>iPhone / iPad：使用 Safari；安卓：使用支持离线缓存的系统浏览器或 Chrome；电脑：使用 Edge / Chrome。</li><li>联网打开并激活，确认页面显示“此浏览器已准备好离线使用”，再测试断网重新打开。</li><li>需要桌面入口时，在浏览器分享或菜单中选择“添加到主屏幕”或“安装应用”。使用专属验收码时，如桌面入口生成新的设备码，请联系签发人补发。</li></ol><p><a href="#desktopGuide" data-cmd="installguide">查看苹果、安卓、Windows 详细桌面安装教程 ↓</a></p><p class="guide-tip">微信等内置浏览器可能无法缓存离线副本，不能保证离线使用。设备支持情况以实际测试为准。</p>')+
  item('06　备份、恢复与数据安全','<p>答题、错题和报告存储在本地浏览器，不会自动同步到云端。定期导出 JSON 学习备份并自行保管。无痕模式、清除浏览器数据或卸载浏览器可能导致记录丢失。恢复时应使用同一授权 ID。</p>'+backupBtns)+
  item('07　激活失败 / 联系客服','<ul><li>提示设备不匹配：请确认获取设备码与激活使用的是同一个浏览器。</li><li>提示签名无效：核对授权码是否完整，并检查更新；仍无法激活时，请联系卖家核实。</li><li>提示无法准备离线副本：换用支持离线缓存的浏览器，必要时申请新授权。</li><li>如需帮助，请在原购买平台客服会话发送错误提示截图、设备码和问题描述。不要公开授权码或学习备份。</li></ul>')+
  item('09　备考指导与词汇量检测','<p>激活后进入相应导航。备考指导按考试、目标、词汇和时间进行内部规则估算，不是真实成功概率；词汇量检测从十轮词池中分层抽取三页不同单词，并展示抽样及估算规则，结果仅供参考。两项均在本机计算，不需联网 AI。新工具设置和结果保存在本浏览器，暂不包含在原有学习 JSON 备份中。</p>')+
@@ -888,7 +900,7 @@ document.addEventListener('click',async e=>{
  render();scrollTo(0,0);
 });
 document.addEventListener('change',e=>{if(e.target.id==='restore'&&entitlement)restore(e.target.files[0]);if(e.target.id==='start'){const d=document.querySelector('#vfStartDescription');if(d)d.textContent=localStages[Math.floor(Number(e.target.value)/3)]||''}});
-document.body.insertAdjacentHTML('beforeend',"<button id=\"vfFaqButton\" type=\"button\" aria-label=\"常见问题\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"29\" height=\"29\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.1A8.5 8.5 0 1 1 20.5 11.5Z\"/></svg></button><dialog id=\"vfFaqDialog\" aria-labelledby=\"vfFaqTitle\"><div class=\"vf-faq-head\"><div><small>VOCABFLOW · HELP CENTER</small><h2 id=\"vfFaqTitle\">常见问题</h2></div><button type=\"button\" id=\"vfFaqClose\" aria-label=\"关闭\">×</button></div><div class=\"vf-faq-content\"><p>本地帮助中心 · 无需联网</p><details><summary>同一台手机可以换浏览器吗？</summary><p>授权绑定浏览器身份而非手机硬件。Safari 换 Chrome、微信内置浏览器换 Safari，通常需要重新授权。关闭后重新打开同一浏览器通常不需要。添加到桌面也可能产生新身份。建议先添加桌面，再从桌面打开获取设备码。</p></details><details><summary>桌面端如何更新？</summary><p>联网打开原桌面入口，系统自动监测新版，下载完成后自动刷新；也可手动点击监测新版本。正常更新无需重新安装或购买，应保留本地授权及记录。不要清除网站数据。各平台自动更新兼容性仍需实际验证。</p></details><details><summary>如何激活？</summary><p>在长期使用的入口复制 VFD- 设备码，发给原卖家，收到 VFD1. 授权码后在同一入口粘贴验证。</p></details><details><summary>怎样安装到桌面？</summary><p>苹果 Safari：分享 → 添加到主屏幕。安卓 Chrome：菜单 → 安装应用或添加到主屏幕。Windows Edge / Chrome：浏览器菜单或地址栏 → 安装网页应用。菜单因版本而异。</p></details><details><summary>换手机或浏览器怎么办？</summary><p>先导出旧学习 JSON 备份并记录原授权 ID，再把新设备码及原授权 ID 发给卖家申请补发。使用同一授权 ID 恢复旧记录。新增备考设置及词汇检测数据暂不包含在原备份中。</p></details><details><summary>可以断网学习吗？</summary><p>首次联网加载、激活并确认离线副本准备完成后，实际断网重开测试。微信内置浏览器不保证支持离线。</p></details><details><summary>授权失败怎么办？</summary><p>核对授权码完整性和设备身份，检查更新。仍失败请通过原购买平台联系卖家。</p></details><details><summary>词汇量和备考指数准确吗？</summary><p>词汇量为分层自报识词估算，备考指数是内部规则计算，不是官方等级或真实考试成功概率。</p></details><details><summary>如何保护学习记录？</summary><p>定期导出学习备份，不要使用无痕模式或清除网站数据。正常更新无需清除数据。</p></details><p>仍有疑问？请联系原购买平台卖家。本窗口不是实时在线客服。</p></div></dialog>");
+document.body.insertAdjacentHTML('beforeend',"<button id=\"vfFaqButton\" type=\"button\" aria-label=\"常见问题\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"29\" height=\"29\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.1A8.5 8.5 0 1 1 20.5 11.5Z\"/></svg></button><dialog id=\"vfFaqDialog\" aria-labelledby=\"vfFaqTitle\"><div class=\"vf-faq-head\"><div><small>VOCABFLOW · HELP CENTER</small><h2 id=\"vfFaqTitle\">常见问题</h2></div><button type=\"button\" id=\"vfFaqClose\" aria-label=\"关闭\">×</button></div><div class=\"vf-faq-content\"><p>本地帮助中心 · 无需联网</p><details><summary>同一台手机可以换浏览器吗？</summary><p>订单通行码可在新浏览器重新输入。专属验收码绑定浏览器身份。Safari 换 Chrome、微信内置浏览器换 Safari，通常需要重新授权。关闭后重新打开同一浏览器通常不需要。添加到桌面也可能产生新身份。建议先添加桌面，再从桌面打开获取设备码。</p></details><details><summary>桌面端如何更新？</summary><p>联网打开原桌面入口，系统自动监测新版，下载完成后自动刷新；也可手动点击监测新版本。正常更新无需重新安装或购买，应保留本地授权及记录。不要清除网站数据。各平台自动更新兼容性仍需实际验证。</p></details><details><summary>如何激活？</summary><p>订单通行码直接粘贴验证即可。手动领取专属验收码时，在长期使用的入口复制 VFD- 设备码，发给原卖家，收到 VFD1. 授权码后在同一入口粘贴验证。</p></details><details><summary>怎样安装到桌面？</summary><p>苹果 Safari：分享 → 添加到主屏幕。安卓 Chrome：菜单 → 安装应用或添加到主屏幕。Windows Edge / Chrome：浏览器菜单或地址栏 → 安装网页应用。菜单因版本而异。</p></details><details><summary>换手机或浏览器怎么办？</summary><p>订单通行码可在新浏览器再次使用，学习记录须自行导出、导入。专属验收码换机请先导出旧学习 JSON 备份并记录原授权 ID，再把新设备码及原授权 ID 发给卖家申请补发。使用同一授权 ID 恢复旧记录。新增备考设置及词汇检测数据暂不包含在原备份中。</p></details><details><summary>可以断网学习吗？</summary><p>首次联网加载、激活并确认离线副本准备完成后，实际断网重开测试。微信内置浏览器不保证支持离线。</p></details><details><summary>授权失败怎么办？</summary><p>核对授权码完整性和设备身份，检查更新。仍失败请通过原购买平台联系卖家。</p></details><details><summary>词汇量和备考指数准确吗？</summary><p>词汇量为分层自报识词估算，备考指数是内部规则计算，不是官方等级或真实考试成功概率。</p></details><details><summary>如何保护学习记录？</summary><p>定期导出学习备份，不要使用无痕模式或清除网站数据。正常更新无需清除数据。</p></details><p>仍有疑问？请联系原购买平台卖家。本窗口不是实时在线客服。</p></div></dialog>");
 const faqButton=document.querySelector('#vfFaqButton'),faqDialog=document.querySelector('#vfFaqDialog');faqButton.addEventListener('click',()=>{if(faqDialog.open){faqDialog.close();return}faqDialog.showModal();faqButton.setAttribute('aria-expanded','true')});document.querySelector('#vfFaqClose').addEventListener('click',()=>faqDialog.close());faqDialog.addEventListener('close',()=>{faqButton.setAttribute('aria-expanded','false');faqButton.focus()});faqDialog.addEventListener('click',e=>{if(e.target===faqDialog){const r=faqDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)faqDialog.close()}});
 window.vfUpdateBusy=()=>!!active()||!!(tab==='词汇量检测'&&vfWordSession&&!vfWordSession.result&&vfWordSession.selected.size)||!!document.querySelector('#vfPlanForm:focus-within')||authBusy;
 const vfFeaturePages=[['测评中心',home],['我的成长',growth],['模考',()=>{const s=active();return s?.mode==='模考'?quiz(s):examIntro()+(db.sessions.filter(x=>x.mode==='模考'&&x.end).slice(-1).map(examReport).join(''));}],['备考指导',vfPlanPage],['词汇量检测',vfWordPage],['诊断报告',()=>report()+reportExtras()],['最近做题',vfRecent],['错题本',mistakes],['历史记录',()=>'<h1>历史记录</h1>'+historyView(reports().at(-1))],['题库与规则',stats],['授权与换机',licensePage],['设置',settings],['使用帮助',helpPage],['服务评价',feedbackPage]];
